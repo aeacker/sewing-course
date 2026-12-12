@@ -131,6 +131,16 @@ section.s h2{font-size:26px;margin-bottom:14px}
 .vids a{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700}
 .vids a:hover{border-color:var(--fabe)}
 .vids small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.vids.emb{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vbox{aspect-ratio:16/9;background:#0e141b}
+.vbox iframe,.vplay{display:block;width:100%;height:100%;border:0}
+.vplay{position:relative;padding:0;background:#0e141b;cursor:pointer}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay .pb{position:absolute;inset:0;margin:auto;width:64px;height:46px;border-radius:14px;background:var(--acc);display:grid;place-items:center}
+.vplay .pb svg{width:26px;height:26px;fill:#fff}
+.vplay:hover .pb{filter:brightness(1.1)}
+.vm{padding:10px 14px 12px}.vm b{display:block}.vm small{color:var(--mute);font-size:14px}
 .vids svg{flex:none;width:30px;height:30px}.vids rect{fill:var(--acc)}.vids path{fill:#fff}
 footer{padding:24px max(16px,3vw);font-size:14px;color:var(--mute);text-align:center}
 /* focus mode */
@@ -599,7 +609,12 @@ const L=[
 /* ---------- video tutorials (YouTube, open in a new tab); [title, channel, id] or [title, null, search] ---------- */
 const V={"l1": [["A beginner’s complete guide to hand stitches", "Ash L G", "EGfRN0Jue2M"], ["How to thread a needle for hand sewing", "Stitch My Style", "S6u173Ap2mc"], ["Right side vs wrong side of fabric", null, "right side wrong side of fabric seam allowance beginners"]], "l2": [["Thread a needle and tie a knot", "Simmer & Stitch", "tQ4HDQGWf4Y"], ["Quilter’s knot, without dropping the needle", "Helene Knott", "UEmhplSB5Ns"], ["Thread, quilter’s knot and ending the thread (left and right-handed)", "Ariane Zurcher", "VwpDC7w4IE0"], ["How to tie off", "CyberSeams", "AhEUqBSgwjI"]], "l3": [["Running, basting, backstitch and knots", "TheVintageHomeSewist", "oq--PxD3nys"], ["Running stitch and hand basting", "Rokolee DIY", "Y862UI8fPhM"], ["Basting, running and back stitch", "Angela Bacskocky", "yNfEwewK8ZA"]], "l4": [["Whip stitch for beginners", "Veloria Threads", "btbfXKPfzio"], ["Ladder (invisible) stitch, step by step", "Slew Living", "iMTUmKtXnOQ"], ["Slip stitch and blind hem", "Craftsy", "jlHyqT4K-p0"], ["Blanket stitch for beginners", "DIY4YOU", "S9o_TWcJ5Vs"]], "l5": [["Hand-sewn pincushion", "Alamanda Textiles", "TWLTx78qvdo"], ["Stitch guide to keep beside your sampler", "Ash L G", "EGfRN0Jue2M"]], "l6": [["Sew on a button with a thread shank", "Positively Jane", "NPruPx2BuOU"], ["2-hole, 4-hole and shank buttons", "Hello Sewing", "k-t02ewDfAg"], ["Coat button with a backing button", null, "sew coat button with backing button by hand"]], "l7": [["The blind hem stitch", "Sew Anastasia", "NUnRsRvr5gs"], ["Hem trousers by hand with a blind stitch", "Elegant Stitch Style", "5i5cNC1bMXA"], ["Hem jeans without a sewing machine", "Sewing & Repair with Mike", "gtQULNkl7n0"], ["Hem jeans by hand, keeping the original hem", "Aida’s Tailoring", "2weIGTmHmCQ"]], "l8": [["Mend a seam with backstitch", "Repair What You Wear", "lAN5f23w1Ro"], ["Repair seams in clothing", "Rokolee DIY", "mfYadNBXb6Y"], ["Invisible stitch for torn seams", "ArtOfClay", "mlv7K0sDtGI"], ["Repair a torn jeans seam", "Fix & Stitch", "WFQUG8czwkE"]], "l9": [["Quick repair with iron-on interfacing", "Artexic", "dzAtmgqBEOM"], ["Sew a patch over a hole", "Cinderella Sew", "zjk2g24I-Qk"], ["Patch a hole in jeans", "Cinderella Sew", "pAK2nj_R_po"], ["Darning stitch by hand", "Sewing Inspo", "edxA7Rlv3cM"]], "l10": [["How to darn a sock", "Open Studio Patterns", "7pdDY4dLKdo"], ["Using a mushroom darner", "Minerva", "Evq7YHOFuCk"], ["Fix a snag in a sweater", "Little Star CC", "tYvXFEj6EEI"], ["Fix a sweater seam coming apart", "All2share", "DHwOhEP8LVA"]], "l11": [["5 hand stitches to fix and decorate holes", "Jady Kreativ", "i5gVRaaQyGI"], ["5 ways to darn holes (visible mending)", "Jady Kreativ", "zlfnJlokzZQ"], ["How to patch and hand mend your clothes", "The Sustainability Enthusiast", "HMqMy13JoSU"]]};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const vidHtml=l=>{const v=V[l.id];if(!v)return '';return `<section class="s"><h2>Watch it done</h2><p class="mute">Short videos from YouTube creators. They open in a new tab; compare what you see with the diagrams above. Where no single video fit well, the link runs a YouTube search instead.</p><ul class="vids">${v.map(([t,ch,x])=>`<li><a href="${ch?'https://www.youtube.com/watch?v='+encodeURIComponent(x):'https://www.youtube.com/results?search_query='+encodeURIComponent(x)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5"/><path d="M10 8.5v7l6-3.5z"/></svg><span>${esc(t)}<small>${ch?esc(ch):'YouTube search'}</small></span></a></li>`).join('')}</ul></section>`};
+const EMBED=true; /* true in the GitHub app build: videos play inside the lesson */
+const vidHtml=l=>{const v=V[l.id];if(!v)return '';
+ const card=([t,ch,x])=>{
+  if(EMBED&&ch){const id=encodeURIComponent(x);return `<li class="vc"><div class="vbox"><button class="vplay" data-act="play" data-v="${id}" aria-label="Play video: ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button></div><div class="vm"><b>${esc(t)}</b><small>${esc(ch)} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube</a></small></div></li>`}
+  return `<li><a href="${ch?'https://www.youtube.com/watch?v='+encodeURIComponent(x):'https://www.youtube.com/results?search_query='+encodeURIComponent(x)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5"/><path d="M10 8.5v7l6-3.5z"/></svg><span>${esc(t)}<small>${ch?esc(ch):'YouTube search'}</small></span></a></li>`};
+ return `<section class="s"><h2>Watch it done</h2><p class="mute">${EMBED?'Tap a video to play it here. Compare what you see with the diagrams above.':'Short videos from YouTube creators. They open in a new tab; compare what you see with the diagrams above. Where no single video fit well, the link runs a YouTube search instead.'}</p><ul class="vids ${EMBED?'emb':''}">${v.map(card).join('')}</ul></section>`};
 
 const KEY='sewcourse.v1';
 let S={done:{},steps:{},checks:{},quiz:{},open:{}};
@@ -670,7 +685,7 @@ function lesson(i){
  return `<div class="top"><a href="#home">← Course</a><span class="t">Lesson ${i+1} of ${L.length} · ${l.title}</span><div class="meter"><i style="width:${pct()}%"></i></div></div>
  <div class="lay">${side}<main>
  <div class="lhead"><div class="k">Lesson ${i+1}${l.bonus?' · optional':''} · ${l.time}</div><h1>${l.title}</h1><p>${l.blurb}</p>
-  <div class="row"><button class="btn" data-act="focus" data-i="${firstOpenStep(l)}">${sd?'Resume':'Start'} step by step</button><span class="mute">${sd} of ${stepCount(l)} steps ticked${d?' · lesson complete':''}</span></div></div>
+  <div class="row"><button class="btn" data-act="focus" data-i="${firstOpenStep(l)}">${sd?'Resume':'Start'} step by step</button><span class="mute" id="stc">${sd} of ${stepCount(l)} steps ticked${d?' · lesson complete':''}</span></div></div>
  <section class="s"><h2>What you’ll learn</h2><ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
  <section class="s"><h2>You’ll need</h2><ul class="checks">${l.need.map((n,k)=>ck(l.id+':need:'+k,n)).join('')}</ul></section>
  <section class="s"><h2>${l.capstone?'Projects':'Steps'}</h2>${l.steps.map((s,k)=>stepHtml(l,s,k)).join('')}</section>
@@ -720,7 +735,7 @@ window.addEventListener('hashchange',()=>{fm=null;drawFm();render()});
 
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.ck){if(t.checked)S.checks[t.dataset.ck]=true;else delete S.checks[t.dataset.ck];save();t.closest('.ck').classList.toggle('on',t.checked)}
- if(t.dataset.st){if(t.checked)S.steps[t.dataset.st]=true;else delete S.steps[t.dataset.st];save();render()}
+ if(t.dataset.st){if(t.checked)S.steps[t.dataset.st]=true;else delete S.steps[t.dataset.st];save();t.closest('.ck').classList.toggle('on',t.checked);t.closest('.step').classList.toggle('done',t.checked);const l=L[route()],c=document.getElementById('stc');if(c&&l)c.textContent=stepsDone(l)+' of '+stepCount(l)+' steps ticked'+(S.done[l.id]?' · lesson complete':'')}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=route();
  if(a==='focus'){fm={i,k:+b.dataset.i};drawFm()}
@@ -731,6 +746,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='requiz'){delete S.quiz[L[i].id];save();render()}
  else if(a==='complete'){const l=L[i];if(S.done[l.id])delete S.done[l.id];else S.done[l.id]=true;save();render()}
  else if(a==='unlock'){S.open[b.dataset.id]=true;save();render()}
+ else if(a==='play'){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1';f.title=b.getAttribute('aria-label').replace('Play video: ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);f.focus()}
 });
 document.addEventListener('keydown',e=>{if(!fm)return;
  if(e.key==='Escape'){fm=null;drawFm();render()}
