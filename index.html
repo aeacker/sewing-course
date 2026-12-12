@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hand sewing course</title>
+<meta name="theme-color" content="#1f4b7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sewing">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e141b);--ink:light-dark(#16202b,#e8edf2);--mute:light-dark(#566372,#9aa8b6);
+--line:light-dark(#dfe5ec,#26323f);--card:light-dark(#f4f7fa,#151d26);
+--denim:light-dark(#1f4b7a,#14304f);--denim2:light-dark(#2d6299,#1d4470);--onden:#f3f7fb;
+--acc:light-dark(#d93a3f,#ff6b6e);--accink:#fff;
+--fab:light-dark(#dfe8f2,#2a3b50);--fabe:light-dark(#9fb2c7,#5a7290);--fab2:light-dark(#c6d5e6,#344a63);--fabw:light-dark(#eef2f6,#223041);
+--fab3:light-dark(#f1c75b,#9b7a24);--fabk:light-dark(#7d95b0,#7d95b0);--wv:light-dark(rgba(31,75,122,.10),rgba(255,255,255,.07));
+--thr:light-dark(#d32f35,#ff6b6e);--thrd:light-dark(#8e1d22,#ffb0b2);--old:light-dark(#8592a0,#7d8b99);--bast:light-dark(#c98a00,#f2b636);
+--steel:light-dark(#aab4bf,#b9c3cd);--steeld:light-dark(#6b7783,#7d8995);--wood:light-dark(#d9a86c,#b98a52);
+--knit:light-dark(#e3d4f0,#3d3350);--knv:light-dark(rgba(80,50,120,.35),rgba(255,255,255,.18));
+--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Familjen Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
+.mute{color:var(--mute)}
+/* hero */
+.hero{background:var(--denim);color:var(--onden);padding-top:max(clamp(24px,4vw,56px),env(safe-area-inset-top,0px))}
+.inst{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;margin-top:18px;font-size:15px}
+.inst button{background:transparent;border:0;color:inherit;text-decoration:underline;min-height:44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{max-width:34em;opacity:.92}
+.meter{height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero .btn.ghost{color:var(--onden)}
+.map{list-style:none;margin:0;padding:22px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:20px 4px;background:var(--denim2);border-radius:18px;overflow:hidden}
+.map li{position:relative;text-align:center}
+.map li+li::before{content:"";position:absolute;top:27px;right:50%;width:100%;border-top:3px dashed rgba(255,255,255,.45);z-index:0}
+.map a{position:relative;z-index:1;display:block;text-decoration:none;color:var(--onden);border-radius:12px;padding:2px}
+.map svg{width:56px;height:56px;display:block;margin:0 auto 6px}
+.map span{display:block;font-size:14px;line-height:1.2}
+.map .b{fill:#f3f7fb}.map .r{fill:none;stroke:rgba(0,0,0,.14);stroke-width:2}.map .h{fill:var(--denim2)}.map .x{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.map .done .b{fill:var(--acc)}.map .lock .b{fill:transparent;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:4 4}.map .lock .h{fill:rgba(255,255,255,.5)}
+.map .cur .b{fill:#fff;stroke:var(--acc);stroke-width:4}
+.map .bonus span::after{content:" (bonus)";opacity:.75}
+/* lesson list */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:20px}
+.lc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:14px;background:var(--card);text-decoration:none;border:1px solid var(--line)}
+.lc .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 20px var(--head);background:var(--fab);color:var(--denim)}
+:root .lc .n{color:light-dark(#1f4b7a,#e8edf2)}
+.lc.done .n{background:var(--acc);color:#fff}
+.lc h3{font-size:20px;margin-bottom:4px}
+.lc p{margin:0;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--fab);margin-top:8px;margin-right:4px}
+.tag.ok{background:var(--acc);color:#fff}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--denim2)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+/* lesson */
+.top{position:sticky;top:0;padding-top:max(8px,env(safe-area-inset-top,0px))!important;z-index:5;background:var(--denim);color:var(--onden);display:flex;align-items:center;gap:12px;padding:8px max(16px,3vw)}
+.top a{color:var(--onden);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.top .t{flex:1;font-size:15px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .meter{width:110px;margin:0;height:8px;flex:none}
+.lay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,3vw)}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.side ol{list-style:none;margin:0;padding:0}
+.side a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25;min-height:44px}
+.side a:hover{background:var(--card)}
+.side a.on{background:var(--fab);font-weight:700}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid var(--fabe)}
+.dot.d{background:var(--acc);border-color:var(--acc);color:#fff}
+.dot.l{border-style:dashed;opacity:.6}
+.lhead{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lhead .k{color:var(--acc);font-weight:700}
+.lhead h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 10px}
+.lhead p{margin:0 0 16px;max-width:40em}
+.lhead .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+section.s{padding:26px 0;border-bottom:1px solid var(--line)}
+section.s h2{font-size:26px;margin-bottom:14px}
+.goals{margin:0;padding-left:1.2em}.goals li{margin:4px 0}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--card);cursor:pointer;min-height:44px}
+.ck input{appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--fabe);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--acc);border-color:var(--acc)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.ck.on span{color:var(--mute);text-decoration:line-through}
+.step{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,2.5vw,32px);align-items:start;padding:18px 0;border-top:1px dashed var(--line)}
+.step:first-of-type{border-top:0}
+.fig{background:var(--card);border-radius:14px;padding:10px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.step h3{font-size:21px;margin:2px 0 8px;display:flex;gap:10px;align-items:baseline}
+.step h3 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--denim2);color:#fff;display:grid;place-items:center;font-size:15px;transform:translateY(-3px)}
+.step p{margin:0 0 10px}
+.step.done h3 b{background:var(--acc)}
+.tip{font-size:15px;background:var(--card);border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.mist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.mist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;padding:12px 14px;border-radius:12px;background:var(--card)}
+.mist b{display:block;color:var(--acc);font-size:14px}
+.q{padding:14px 0}
+.q p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:46px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.opt:hover{border-color:var(--fabe)}
+.opt.right{border-color:var(--denim2);background:var(--fab)}
+.opt.wrong{border-color:var(--acc)}
+.why{font-size:15px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card)}
+.finish{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:26px 0}
+.finish .msg{flex-basis:100%;margin:0}
+.gate{max-width:640px;margin:8vh auto;padding:28px;border-radius:18px;background:var(--card);text-align:center}
+.gate h1{font-size:34px;margin-bottom:12px}
+.gate .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.cap{padding:16px;border-radius:14px;background:var(--card);margin-top:12px}
+.vids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.vids a{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.vids a:hover{border-color:var(--fabe)}
+.vids small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.vids svg{flex:none;width:30px;height:30px}.vids rect{fill:var(--acc)}.vids path{fill:#fff}
+footer{padding:24px max(16px,3vw);font-size:14px;color:var(--mute);text-align:center}
+/* focus mode */
+.fm{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.fm header{padding-top:max(10px,env(safe-area-inset-top,0px))!important;display:flex;align-items:center;gap:12px;padding:10px max(16px,3vw);background:var(--denim);color:var(--onden)}
+.fm header .t{flex:1;font-weight:700}
+.fm header button{background:transparent;border:2px solid currentColor;border-radius:99px;min-height:44px;padding:4px 16px;color:var(--onden)}
+.fm main{overflow:auto;padding:16px max(16px,4vw)}
+.fm .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.fm h2{font-size:clamp(24px,3.5vw,34px);margin:4px 0 12px}
+.fm p{font-size:19px}
+.fm nav{display:flex;gap:10px;justify-content:space-between;padding:12px max(16px,4vw) max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.fm nav .btn{flex:1;max-width:260px}
+.sync{font-size:13px}
+/* svg diagram styles */
+svg .fab{fill:var(--fab);stroke:var(--fabe);stroke-width:1}
+svg .fab2{fill:var(--fab2);stroke:var(--fabe);stroke-width:1}
+svg .fab3{fill:var(--fab3);stroke:var(--fabe);stroke-width:1}
+svg .ws{fill:var(--fabw);stroke:var(--fabe);stroke-width:1}
+svg .knitF{fill:var(--knit);stroke:var(--fabe)}
+svg .st{fill:none;stroke:var(--thr);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+svg .sm{stroke-width:2}
+svg .un{fill:none;stroke:var(--thr);stroke-width:2;stroke-dasharray:2 4;stroke-linecap:round;opacity:.7}
+svg .th{fill:none;stroke:var(--thr);stroke-width:2;stroke-linecap:round}
+svg .thd{fill:none;stroke:var(--thrd);stroke-width:1.8;stroke-linecap:round}
+svg .old{fill:none;stroke:var(--old);stroke-width:3;stroke-linecap:round}
+svg .bs{fill:none;stroke:var(--bast);stroke-width:3;stroke-linecap:round}
+svg .unb{fill:none;stroke:var(--bast);stroke-width:2;stroke-dasharray:2 4;opacity:.75}
+svg .ar{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1}
+svg .lb{fill:var(--ink);font:500 12.5px var(--sans)}
+svg .lbb{fill:var(--ink);font:700 13px var(--sans)}
+svg .num{fill:var(--ink);font:700 11.5px var(--sans)}
+svg .pt{fill:var(--ink)}
+svg .nd{fill:var(--steel);stroke:var(--steeld);stroke-width:.6}
+svg .eye{fill:var(--card)}
+svg .fold{fill:none;stroke:var(--fabe);stroke-width:1.5;stroke-dasharray:5 3}
+svg .edge{fill:none;stroke:var(--fabk);stroke-width:2.2}
+svg .hole{fill:var(--card);stroke:var(--fabe);stroke-width:1}
+svg .chalk{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4}
+svg .blade{fill:none;stroke:var(--steeld);stroke-width:4.5;stroke-linecap:round}
+svg .wire{fill:none;stroke:var(--steeld);stroke-width:1.3}
+svg .steelF{fill:var(--steel);stroke:var(--steeld)}
+svg .accF{fill:var(--acc)}
+svg .accS{fill:none;stroke:var(--acc);stroke-width:4}
+svg .wood{fill:var(--wood);stroke:var(--steeld);stroke-width:.6}
+svg .spool{fill:var(--thr)}
+svg .wind{stroke:var(--thrd);stroke-width:1;opacity:.6}
+svg .pin{stroke:var(--steeld);stroke-width:1.6;stroke-linecap:round}
+svg .btnF{fill:var(--fab3);stroke:var(--steeld);stroke-width:1}
+svg .pick{fill:var(--wood);stroke:var(--steeld)}
+svg .knot{fill:var(--thr)}
+svg .good{fill:none;stroke:var(--denim2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg .bad{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg .yarn{fill:none;stroke:light-dark(#6a3fa0,#c7a6f0);stroke-width:3;stroke-linecap:round}
+svg .yarnS{fill:none;stroke:light-dark(#6a3fa0,#c7a6f0);stroke-width:1.8}
+svg .cut{fill:var(--card)}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .lay{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .step{grid-template-columns:minmax(0,1fr)}
+ .fm .in{grid-template-columns:minmax(0,1fr)}
+ .mist li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(max-width:520px){.top .meter{display:none}.fm p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="wv" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="var(--wv)" stroke-width="1"/></pattern>
+  <pattern id="kn" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 1l4 6l4-6" stroke="var(--knv)" fill="none" stroke-width="1.3"/></pattern>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker>
+ </defs>
+</svg>
+<div id="app"><p class="band">Loading the course…</p></div>
+<div id="fm"></div>
+<footer><span id="sync" class="sync">Your progress is saved on this device.</span></footer>
+<script>
+{
+/* ---------- drawing helpers ---------- */
+const F=(x,y,w,h,c='fab')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#wv)"/>`;
+const Lm=(x1,y1,x2,y2,c='st')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const P=(d,c='st')=>`<path class="${c}" d="${d}"/>`;
+const T=(x,y,s,a='start',c='lb')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const N=(x,y,n,dy=-8)=>`<circle class="pt" cx="${x}" cy="${y}" r="3"/><text class="num" x="${x}" y="${y+dy}" text-anchor="middle">${n}</text>`;
+const AR=d=>`<path class="ar" d="${d}" marker-end="url(#ah)"/>`;
+const NDL=(x,y,a,len=64,th=2.6)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path class="nd" d="M0 0L${-len+5} ${-th}Q${-len} ${-th} ${-len} 0Q${-len} ${th} ${-len+5} ${th}Z"/><rect class="eye" x="${-len+3}" y="${-th/2.6}" width="${Math.max(6,len/9)}" height="${th/1.3}" rx="1"/></g>`;
+const BTN=(cx,cy,r,h=4)=>{let s=`<circle class="btnF" cx="${cx}" cy="${cy}" r="${r}"/>`;const o=r*.3;const pts=h===2?[[-o,0],[o,0]]:[[-o,-o],[o,-o],[-o,o],[o,o]];return s+pts.map(([a,b])=>`<circle class="hole" cx="${cx+a}" cy="${cy+b}" r="${r*.12}"/>`).join('')};
+const SV=(inner,label,h=180)=>`<svg viewBox="0 0 320 ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const rep=(a,b,s,f)=>{let o='';for(let v=a;v<=b;v+=s)o+=f(v);return o};
+const DIM=(x1,x2,y)=>Lm(x1,y,x2,y,'ln')+Lm(x1,y-5,x1,y+5,'ln')+Lm(x2,y-5,x2,y+5,'ln');
+const CHECK=(x,y)=>P(`M${x} ${y}l5 6l10-12`,'good');
+const CROSS=(x,y)=>P(`M${x} ${y}l10 10M${x+10} ${y}l-10 10`,'bad');
+
+/* ---------- diagrams ---------- */
+const D={
+kit:()=>SV(
+ `<rect class="wood" x="15" y="46" width="36" height="8" rx="2"/><rect class="spool" x="20" y="54" width="26" height="56"/>`+rep(60,104,6,y=>Lm(20,y,46,y+3,'wind'))+`<rect class="wood" x="15" y="110" width="36" height="8" rx="2"/>`+T(33,148,'thread','middle')+
+ NDL(66,40,-90,78)+NDL(78,50,-90,66)+NDL(90,60,-90,56)+T(78,164,'needles','middle')+
+ P('M118 114L135 42','blade')+P('M135 114L118 42','blade')+`<circle class="pt" cx="126.5" cy="78" r="2.4"/><circle class="accS" cx="114" cy="124" r="9"/><circle class="accS" cx="139" cy="124" r="9"/>`+T(126,148,'scissors','middle')+
+ `<rect class="accF" x="164" y="86" width="12" height="40" rx="6"/>`+P('M170 86V62','blade').replace('blade"','blade" style="stroke-width:2.5"')+P('M170 62q-7-4-4-17','wire').replace('wire"','wire" style="stroke-width:2.4"')+P('M170 62q6-3 4-11','wire').replace('wire"','wire" style="stroke-width:2.4"')+`<circle class="accF" cx="174" cy="50" r="2.8"/>`+T(170,164,'seam ripper','middle')+
+ `<ellipse class="accF" cx="228" cy="106" rx="26" ry="18"/>`+P('M228 88V124M211 92Q217 106 211 120M245 92Q239 106 245 120','wind')+Lm(218,94,210,60,'pin')+Lm(230,90,234,56,'pin')+Lm(240,96,254,66,'pin')+`<circle class="btnF" cx="210" cy="58" r="4"/><circle class="spool" cx="234" cy="54" r="4"/><circle class="steelF" cx="255" cy="64" r="4"/>`+T(228,148,'pins','middle')+
+ `<path class="steelF" d="M274 120L278 82Q287 70 296 82L300 120Z"/><rect class="steelF" x="271" y="116" width="32" height="7" rx="2"/>`+rep(84,110,8,y=>rep(281,293,6,x=>`<circle class="eye" cx="${x}" cy="${y}" r="1.3"/>`))+T(287,164,'thimble','middle'),
+ 'Sewing kit: thread spool, three needles, scissors, seam ripper, pincushion with pins, thimble',172),
+needle:()=>{const n=(x,y,len,th)=>`<path class="nd" d="M${x+len} ${y}L${x+6} ${y-th}Q${x} ${y-th} ${x} ${y}Q${x} ${y+th} ${x+6} ${y+th}Z"/><rect class="eye" x="${x+4}" y="${y-th*.38}" width="${len*.09}" height="${th*.76}" rx="1"/>`;
+ return SV(n(24,56,276,6)+T(296,38,'point','end')+AR('M290 42L296 52')+T(160,38,'shaft','middle')+T(28,38,'eye')+AR('M40 42L44 52')+
+ n(20,104,150,3.6)+T(184,108,'size 5 · denim, coats')+n(20,130,124,2.7)+T(184,134,'size 8 · everyday')+n(20,156,98,2)+T(184,160,'size 10 · fine fabric'),'Needle anatomy: point, shaft, eye. Bigger size number means a finer needle.',172)},
+terms:()=>SV(
+ `<path class="fab" d="M34 24H250L290 64V150Q290 154 286 154H34Q30 154 30 150V28Q30 24 34 24Z"/><path fill="url(#wv)" d="M34 24H250L290 64V150Q290 154 286 154H34Q30 154 30 150V28Q30 24 34 24Z"/><path class="ws" d="M250 24L250 64L290 64Z"/>`+
+ rep(32,146,8,y=>Lm(23,y,30,y+2,'ln'))+rep(34,138,12,y=>Lm(64,y,64,y+8))+
+ T(74,42,'seam line')+DIM(30,64,100)+T(74,104,'seam allowance (1–1.5 cm)')+T(74,142,'raw edge, frays')+AR('M70 138H36')+T(200,128,'right side','middle','lbb')+T(288,80,'wrong side','end','lbb'),
+ 'Fabric words: raw edge, seam line, seam allowance, right side and wrong side',166),
+threadlen:()=>SV(
+ NDL(30,50,180,40)+P('M66 50C110 38 150 62 196 50S262 42 286 50','th')+DIM(30,286,72)+T(158,92,'45–60 cm (18–24 in), about an arm’s length','middle')+CHECK(292,44)+
+ NDL(30,124,180,40)+P('M66 124C96 104 116 144 134 122c10-12 26-6 18 6c-8 14-22 4-10-8C168 108 196 144 226 120S278 128 296 124','th')+T(30,152,'Too long: tangles, knots and frays')+CROSS(296,140),
+ 'Thread length: about 45 to 60 cm is good; much longer tangles',162),
+threading:()=>SV(
+ Lm(160,10,160,170,'ln').replace('ln"','ln" style="opacity:.25"')+T(14,24,'1  Snip at an angle','start','lbb')+
+ `<path class="spool" d="M14 78H110L98 90H14Z"/>`+P('M124 58L136 104','blade')+P('M140 60L118 100','blade')+T(14,124,'Sharp scissors give a')+T(14,140,'clean point that slides')+T(14,156,'through the eye.')+
+ T(174,24,'2  Or use a threader','start','lbb')+NDL(312,70,0,96,3)+`<circle class="steelF" cx="186" cy="70" r="11"/>`+P('M196 70L222 56L252 70L222 84Z','wire')+P('M240 38C236 60 242 92 236 118','th')+AR('M262 106H206')+T(174,140,'Wire through the eye,')+T(174,156,'thread in, pull back.'),
+ 'Threading: cut the thread at an angle, or pass a wire threader through the eye, put the thread through the wire, and pull back',174),
+single:()=>SV(
+ Lm(160,10,160,170,'ln').replace('ln"','ln" style="opacity:.25"')+T(14,22,'Single thread','start','lbb')+NDL(44,38,-90,62)+P('M44 92C56 112 34 134 48 162','th')+`<circle class="knot" cx="48" cy="162" r="4"/>`+P('M44 92C34 100 28 110 30 120','th')+T(60,64,'hems, seams,')+T(60,80,'fine work')+T(6,138,'tail')+T(58,166,'knot one end')+
+ T(174,22,'Double thread','start','lbb')+NDL(206,38,-90,62)+P('M206 92C218 116 196 138 212 162','th')+P('M206 92C200 116 224 138 212 162','th')+`<circle class="knot" cx="212" cy="162" r="4"/>`+T(226,64,'buttons,')+T(226,80,'extra strength')+T(226,150,'ends knotted')+T(226,166,'together'),
+ 'Single thread has one knotted end and a short free tail; double thread has both ends knotted together',176),
+qknot:()=>SV(
+ T(53,20,'1 Lay across','middle','lbb')+NDL(53,36,-90,104)+P('M53 136C30 152 18 112 28 74C32 60 40 54 70 52','th')+T(76,56,'end')+
+ T(160,20,'2 Wrap ×3','middle','lbb')+NDL(160,36,-90,104)+rep(52,66,7,y=>`<ellipse cx="160" cy="${y}" rx="9" ry="3.4" class="th" style="stroke-width:2.6"/>`)+P('M168 48l8-6','th')+P('M152 70C132 92 136 132 160 136','th')+T(160,160,'pinch the wraps','middle')+
+ T(267,20,'3 Pull','middle','lbb')+NDL(267,30,-90,66)+P('M267 92C260 116 276 136 267 150','th')+`<ellipse class="knot" cx="267" cy="153" rx="6" ry="5"/>`+AR('M292 128V52')+T(281,170,'knot','middle','lbb'),
+ 'Quilter’s knot: lay the thread end across the needle, wrap three times, pinch and pull the needle through so the wraps slide into a knot',176),
+endknot:()=>SV(
+ Lm(160,10,160,170,'ln').replace('ln"','ln" style="opacity:.25"')+T(14,22,'1 Stitch, leave loop','start','lbb')+F(14,96,138,52,'ws')+Lm(26,116,70,116)+P('M84 116C76 92 76 58 96 56C116 54 118 88 100 94C92 97 96 82 126 74','th')+NDL(152,66,-14,38)+T(14,166,'needle through the loop')+
+ T(174,22,'2 Pull snug, repeat','start','lbb')+F(174,96,138,52,'ws')+Lm(186,116,240,116)+`<circle class="knot" cx="252" cy="116" r="5.5"/>`+P('M252 116l14-8','th')+T(174,166,'trim, leaving 5 mm')+T(174,80,'knot hugs the fabric'),
+ 'Finishing knot: take a tiny stitch on the wrong side leaving a loop, pass the needle through the loop, pull snug, repeat',176),
+running:()=>SV(
+ F(16,40,288,100)+AR('M152 24H96')+T(160,28,'stitch right to left')+
+ rep(100,262,30,x=>Lm(x,90,x+18,90)+Lm(x+18,90,x+30,90,'un'))+NDL(46,92,186,60)+DIM(130,148,108)+T(139,126,'3 mm (⅛ in)','middle')+
+ T(160,162,'Even dashes; thread runs underneath','middle'),
+ 'Running stitch: even dashes on top with equal gaps, the thread passing underneath',172),
+basting:()=>SV(
+ F(26,38,282,96,'fab2')+F(14,52,282,96)+rep(28,258,46,x=>Lm(x,104,x+34,104,'bs')+Lm(x+34,104,x+46,104,'unb'))+
+ Lm(72,76,122,76,'pin')+`<circle class="spool" cx="68" cy="76" r="4.5"/>`+Lm(196,76,246,76,'pin')+`<circle class="btnF" cx="192" cy="76" r="4.5"/>`+
+ T(14,26,'Long 1–2 cm (½–¾ in) stitches hold layers')+T(160,170,'Contrasting thread, no end knot: pulls out later','middle'),
+ 'Basting: long temporary stitches in contrasting thread hold two layers together',180),
+back:()=>SV(
+ T(16,22,'Top: stitches touch end to end','start','lbb')+F(16,30,288,74)+rep(0,3,1,i=>Lm(42+i*28,66,66+i*28,66))+P('M180 66C176 46 158 46 154 62','th')+N(180,66,'1',18)+N(152,66,'2',-10)+N(208,66,'3',18)+AR('M158 92C172 100 194 100 204 76').replace('ar"','ar" style="stroke-dasharray:3 3"')+T(220,58,'up at 1')+T(220,74,'back down at 2')+T(220,90,'up again at 3')+
+ T(16,128,'Underneath: longer, overlapping stitches','start','lbb')+F(16,136,288,52,'ws')+rep(0,4,1,i=>Lm(40+i*28,i%2?156:166,96+i*28,i%2?156:166,'st').replace('st"','st" style="opacity:.6"')),
+ 'Backstitch: come up one stitch ahead at 1, go back down at the end of the last stitch at 2, come up at 3. Underneath, stitches overlap.',196),
+whip:()=>SV(
+ F(16,58,288,92,'fab2')+F(16,66,288,92)+T(16,24,'Thread wraps over the edge','start','lbb')+T(16,42,'needle goes in from the back every time')+
+ rep(36,252,24,x=>P(`M${x} 96L${x+14} 64`)+P(`M${x+14} 64Q${x+18} 52 ${x+24} 60`,'st sm'))+NDL(270,98,120,56)+DIM(36,60,118)+T(70,122,'3–5 mm deep, evenly spaced'),
+ 'Whip stitch: diagonal stitches wrap over the edge of two layers, needle entering from the same side every time',164),
+ladder:()=>SV(
+ F(16,30,180,50)+F(16,104,180,50)+Lm(16,80,196,80,'edge')+Lm(16,104,196,104,'edge')+F(204,30,100,62)+F(204,92,100,62)+Lm(204,92,304,92,'edge')+
+ rep(36,164,32,x=>Lm(x,76,x+16,76,'un')+Lm(x+16,78,x+16,106,'st sm')+Lm(x+16,108,x+32,108,'un')+Lm(x+32,106,x+32,78,'st sm'))+AR('M206 16H292')+
+ T(16,22,'Rungs go straight across')+T(206,174,'pull: gap closes,')+T(16,174,'needle slides inside each fold')+T(206,190,'stitches vanish'),
+ 'Ladder stitch: short stitches slide inside each folded edge, straight rungs cross the gap; pulling closes the seam invisibly',196),
+slip:()=>SV(
+ F(16,24,288,140,'ws')+F(16,104,288,60,'fab2')+Lm(16,104,304,104,'edge')+
+ rep(30,270,34,x=>P(`M${x} 104L${x+3} 92H${x+7}L${x+10} 104`,'st sm')+Lm(x+10,110,x+34,110,'un'))+
+ T(20,46,'wrong side of garment')+T(20,150,'hem, folded up')+T(160,74,'pick up 1–2 threads of the garment','middle')+AR('M96 78L84 90')+T(160,132,'travel 6–10 mm inside the fold','middle')+AR('M120 124L112 112'),
+ 'Slip stitch on a hem: tiny catches in the garment, then the needle travels hidden inside the fold',172),
+blanket:()=>SV(
+ F(16,30,288,100)+Lm(16,130,304,130,'edge')+AR('M150 22H210')+T(16,26,'work left to right')+
+ rep(40,220,24,x=>Lm(x,100,x,128))+rep(40,196,24,x=>Lm(x,129,x+24,129))+NDL(244,144,90,50)+P('M220 129Q232 156 250 150Q262 144 256 128','th')+
+ T(160,170,'Keep the loop under the needle tip, then pull','middle'),
+ 'Blanket stitch: vertical legs joined along the fabric edge; the thread loop sits under the needle tip before pulling',180),
+pincushion:()=>SV(
+ T(53,20,'1 Sew round','middle','lbb')+F(18,30,78,78,'fab2')+F(14,34,78,78)+`<polyline class="st sm" points="34,42 22,42 22,100 84,100 84,42 64,42"/>`+T(53,128,'5 cm gap','middle')+T(53,146,'1 cm seam','middle')+
+ T(160,20,'2 Clip corners','middle','lbb')+F(121,34,78,78)+`<polyline class="st sm" points="129,42 191,42 191,104 129,104 129,42"/><path class="cut" d="M120 33H133L120 46ZM200 33H187L200 46ZM120 113H133L120 100ZM200 113H187L200 100Z"/>`+T(160,128,'snip near,','middle')+T(160,146,'not through','middle')+
+ T(267,20,'3 Stuff, close','middle','lbb')+`<path class="fab" d="M232 40Q267 30 302 40Q312 75 302 110Q267 120 232 110Q222 75 232 40Z"/>`+rep(252,282,6,x=>Lm(x,34,x,44,'st sm'))+T(267,128,'ladder stitch','middle')+T(267,146,'it closed','middle'),
+ 'Pincushion project: sew two squares together leaving a gap, clip corners, turn, stuff, ladder stitch closed',156),
+sampler:()=>SV(
+ F(16,14,288,164)+T(28,36,'running')+rep(28,236,22,x=>Lm(x,46,x+12,46))+T(28,72,'basting')+rep(28,224,44,x=>Lm(x,82,x+32,82,'bs'))+T(28,108,'backstitch')+rep(0,9,1,i=>Lm(30+i*22,118,50+i*22,118))+
+ T(28,146,'blanket on the bottom edge')+rep(32,248,18,x=>Lm(x,156,x,176,'st sm'))+Lm(32,176,248,176,'st sm')+rep(22,164,14,y=>P(`M290 ${y+10}L304 ${y}`,'st sm'))+T(284,100,'whip','end'),
+ 'Stitch sampler: rows of running, basting and backstitch, blanket stitch along the bottom edge, whip stitch along the right edge',186),
+btnmark:()=>SV(
+ F(70,8,112,156)+Lm(78,8,78,164,'fold')+BTN(126,34,12)+BTN(126,138,12)+P('M120 80l12 12M132 80l-12 12','st sm').replace('st sm"','st sm" style="stroke:var(--ink)"')+rep(0,3,1,i=>`<circle class="pt" cx="${[121,131,121,131][i]}" cy="${[100,100,106,106][i]}" r="1"/>`)+
+ T(196,40,'line up with the')+T(196,56,'other buttons')+T(196,90,'mark the spot')+AR('M192 86H140')+T(196,124,'look for old')+T(196,140,'thread holes')+AR('M192 120L136 104'),
+ 'Finding where a button goes: line up with the other buttons and look for old thread holes',172),
+btnspacer:()=>SV(
+ F(16,120,288,16)+`<rect class="btnF" x="110" y="78" width="100" height="10" rx="4"/><circle class="pick" cx="160" cy="70" r="5"/>`+
+ P('M140 120V86Q140 64 160 63Q180 64 180 86V120')+P('M145 120V86Q146 70 160 69Q174 70 175 86V120','st sm')+
+ T(160,44,'toothpick on top','middle')+AR('M160 48V60')+T(214,100,'slack becomes')+T(214,116,'the shank')+T(16,160,'Sew up and down 4–6 times over the toothpick'),
+ 'Side view: a toothpick across the top of the button keeps the stitches slack, creating room for a thread shank',170),
+btnholes:()=>SV(
+ BTN(60,66,34,2)+Lm(50,66,70,66)+BTN(160,66,34)+Lm(150,56,170,56)+Lm(150,76,170,76)+BTN(260,66,34)+Lm(250,56,270,76)+Lm(270,56,250,76)+
+ T(60,122,'2-hole','middle')+T(160,122,'4-hole, parallel','middle')+T(260,122,'4-hole, cross','middle')+T(160,148,'Match the pattern of the other buttons','middle'),
+ 'Thread patterns: two-hole, four-hole parallel, four-hole cross',156),
+btnwrap:()=>SV(
+ F(16,128,288,16)+`<rect class="btnF" x="108" y="62" width="104" height="10" rx="4"/>`+Lm(150,72,150,128)+Lm(170,72,170,128)+rep(84,120,7,y=>P(`M143 ${y}Q160 ${y+6} 177 ${y}`,'st sm'))+
+ AR('M196 88C212 96 210 116 192 120')+T(220,100,'wrap 4–6 times')+T(16,104,'thread shank')+AR('M100 100H138')+T(16,166,'Then needle to the back and knot there'),
+ 'Wrapping the shank: lift the button and wind the thread round the stitches underneath it four to six times',176),
+shankbtn:()=>SV(
+ T(16,22,'Stitch through the loop,','start','lbb')+T(16,40,'in line with the buttonhole','start','lbb')+F(16,120,288,16)+`<path class="btnF" d="M100 86Q150 40 200 86Z"/>`+P('M143 86V100Q150 110 157 100V86','wire').replace('wire"','wire" style="stroke-width:3"')+
+ P('M145 120Q150 92 155 120','st sm')+P('M142 120Q150 88 158 120','st sm')+`<rect class="btnF" x="130" y="138" width="40" height="7" rx="3"/>`+
+ T(208,66,'shank lifts')+T(208,82,'the button')+T(178,156,'small backing button')+T(178,172,'inside (coats)'),
+ 'Shank button: stitch through the loop on its underside; on coats add a small backing button inside',180),
+hemx:()=>SV(
+ P('M20 60H270A10 10 0 0 1 270 80H130A5 5 0 0 1 130 70H176','edge').replace('edge"','edge" style="stroke-width:6;stroke-linecap:round;stroke:var(--fabk)"')+
+ T(20,46,'outside of garment')+T(286,74,'fold')+DIM(126,280,98)+T(203,116,'hem depth','middle')+T(20,140,'raw edge tucked under')+AR('M110 134Q160 128 172 78')+T(200,30,'stitch near the inner fold','middle')+AR('M170 34L160 56'),
+ 'Hem cross-section: fabric folded up twice so the raw edge is tucked inside the hem',150),
+blindhem:()=>SV(
+ F(16,18,288,152,'ws')+F(16,110,288,60,'fab2')+Lm(16,110,304,110,'edge')+
+ `<polyline class="st sm" points="${Array.from({length:14},(_,i)=>`${30+i*20},${i%2?96:112}`).join(' ')}"/>`+rep(0,6,1,i=>Lm(48+i*40,96,52+i*40,96,'st'))+
+ T(20,44,'garment, wrong side')+T(20,160,'hem allowance')+T(160,70,'tiny bite: 1–2 threads','middle')+AR('M120 74L108 92')+T(200,138,'small bite in the hem edge','middle')+AR('M164 130L150 114'),
+ 'Blind hem stitch from the inside: alternate tiny bites in the garment with small bites in the hem edge',178),
+jeans:()=>SV(
+ `<path class="fab" d="M50 8H168L178 182H40Z"/><path fill="url(#wv)" d="M50 8H168L178 182H40Z"/><path class="fab2" d="M41 168H177L178 182H40Z"/>`+Lm(42,173,176,173,'bs')+
+ Lm(44,108,174,108,'chalk')+Lm(43,134,175,134,'chalk').replace('chalk"','chalk" style="stroke:var(--acc)"')+
+ T(190,40,'try on, pin, then')+T(190,56,'measure both legs')+T(190,72,'from the same point')+T(190,112,'new length')+T(190,130,'+ 3 cm hem')+T(190,146,'allowance: cut')+T(190,170,'old hem, cut off'),
+ 'Shortening jeans: mark the new length in chalk, add a 3 cm hem allowance below it, and cut off the rest',190),
+seam:()=>SV(
+ T(16,22,'Inside out: restitch along the old line','start','lbb')+F(16,30,288,110,'ws')+F(16,88,288,26,'fab2')+
+ rep(24,104,10,x=>Lm(x,86,x+6,86,'old'))+rep(214,290,10,x=>Lm(x,86,x+6,86,'old'))+`<path class="hole" d="M112 86Q160 72 208 86Q160 100 112 86Z"/>`+
+ rep(88,230,8,x=>Lm(x,86,x+6,86,'st'))+DIM(88,110,58)+DIM(210,232,58)+T(99,50,'2 cm','middle')+T(221,50,'2 cm','middle')+T(160,128,'seam allowances','middle')+
+ T(16,162,'Start and end 2 cm (¾ in) into the good stitches'),
+ 'Fixing a split seam from the inside: backstitch along the old seam line, overlapping the intact stitching by 2 cm at each end',172),
+tears:()=>SV(
+ F(14,30,78,78)+`<circle class="hole" cx="53" cy="69" r="6"/>`+T(53,128,'small hole','middle')+T(53,146,'→ darn it','middle','lbb')+
+ F(121,30,78,78)+P('M140 52H172V92','hole').replace('hole"','hole" style="stroke:var(--card);stroke-width:3;fill:none"')+P('M140 50H170V92','ln')+T(160,128,'clean tear','middle')+T(160,146,'→ back and stitch','middle','lbb')+
+ F(228,30,78,78)+`<path class="hole" d="M250 55Q262 46 278 52Q292 66 284 82Q268 94 252 86Q240 72 250 55Z"/>`+T(267,128,'big or worn','middle')+T(267,146,'→ patch it','middle','lbb'),
+ 'Which repair: a small hole gets darned, a clean tear gets a backing and stitches, a big hole or worn area gets a patch',156),
+tearback:()=>SV(
+ F(16,20,288,140)+`<rect class="fold" x="92" y="46" width="136" height="88" rx="4"/>`+P('M120 70H190V114','ln').replace('ln"','ln" style="stroke-width:2.6"')+
+ rep(124,184,6,x=>Lm(x,65,x,75,'st sm'))+rep(76,110,6,y=>Lm(185,y,195,y,'st sm'))+T(222,38,'backing behind')+AR('M236 42L222 54')+T(160,180,'Tiny stitches pull the edges together','middle'),
+ 'Repairing a tear: iron-on backing behind, then tiny stitches across the tear pull its edges together',188),
+patch:()=>SV(
+ F(16,14,288,152)+`<rect class="fab3" x="84" y="38" width="140" height="104" rx="12"/><rect x="84" y="38" width="140" height="104" rx="12" fill="url(#wv)"/><rect class="fold" x="92" y="46" width="124" height="88" rx="8"/>`+
+ P('M130 72Q154 62 178 72Q188 90 174 104Q154 112 134 102Q122 88 130 72Z','fold').replace('fold"','fold" style="stroke:var(--ink)"')+
+ rep(100,212,10,x=>Lm(x,34,x+3,43,'st sm')+Lm(x,137,x+3,146,'st sm'))+rep(54,128,10,y=>Lm(80,y,89,y+3,'st sm')+Lm(219,y,228,y+3,'st sm'))+
+ T(240,72,'whip')+T(240,88,'stitched')+T(240,104,'all round')+T(154,124,'edges turned under','middle')+T(160,184,'Patch 2 cm bigger than the hole on every side','middle'),
+ 'Outside patch: a patch 2 cm bigger than the hole, edges turned under, whip stitched all round',192),
+darn:()=>{const box=(ox)=>F(ox,30,136,120)+`<path class="hole" d="M${ox+50} 70Q${ox+70} 62 ${ox+88} 72Q${ox+96} 92 ${ox+84} 106Q${ox+66} 114 ${ox+52} 104Q${ox+40} 88 ${ox+50} 70Z"/><rect x="${ox+30}" y="50" width="76" height="80" class="un" style="opacity:1"/>`;
+ const vert=(ox)=>rep(0,11,1,i=>Lm(ox+36+i*6,54,ox+36+i*6,126,'thd'));
+ let weave='';for(let r=0;r<12;r++)for(let c=0;c<11;c++)if((r+c)%2===0)weave+=Lm(170+34+c*6,57+r*6,170+40+c*6,57+r*6,'th');
+ return SV(T(14,20,'1 Lay threads one way','start','lbb')+box(14)+vert(14)+T(174,20,'2 Weave across','start','lbb')+box(170)+vert(170)+weave+T(160,170,'Start 1 cm into sound fabric; go over one, under one','middle'),
+ 'Darning: lay parallel threads across the hole, then weave crosswise threads over and under them',178)},
+sock:()=>SV(
+ `<clipPath id="cpd"><path d="M70 120Q160 12 250 120Z"/></clipPath><rect class="wood" x="146" y="118" width="28" height="56" rx="6"/><path class="wood" d="M84 118Q160 30 236 118Z"/>`+
+ `<path class="knitF" d="M70 120Q160 12 250 120Z"/><path fill="url(#kn)" d="M70 120Q160 12 250 120Z"/>`+
+ rep(0,9,1,i=>Lm(138+i*5,62,138+i*5,104,'yarnS'))+(()=>{let o='';for(let r=0;r<8;r++)for(let c=0;c<9;c++)if((r+c)%2===0)o+=Lm(136+c*5,65+r*5,141+c*5,65+r*5,'yarnS');return o})()+
+ T(16,30,'sock pulled')+T(16,46,'over the dome')+T(234,150,'darning')+T(234,166,'mushroom')+AR('M230 160L178 150')+T(16,186,'Weave loosely so the darn can stretch'),
+ 'Darning a sock: the sock is stretched over a darning mushroom and yarn is woven loosely across the thin area',194),
+snag:()=>SV(
+ `<rect class="knitF" x="16" y="20" width="288" height="130" rx="4"/><rect fill="url(#kn)" x="16" y="20" width="288" height="130" rx="4"/>`+
+ P('M150 84Q136 34 170 36Q194 42 164 86','yarn')+NDL(176,96,60,50)+T(200,48,'snag: don’t cut it')+T(200,64,'pull the loop to')+T(200,80,'the inside')+T(16,170,'Then ease puckered stitches back with a pin'),
+ 'Fixing a snag in a knit: do not cut the loop; pull it through to the inside and ease the stitches back',178)
+};
+
+/* ---------- course content ---------- */
+const L=[
+{id:'l1',short:'Tools',title:'Tools and supplies',time:'15 min',
+ blurb:`Get your kit in order and learn the handful of words every repair guide uses. You already have the basics, so this is mostly a check and a few smart additions.`,
+ goals:[`Know what each tool in your kit is for`,`Pick the right needle and thread for a job`,`Understand right side, wrong side, raw edge and seam allowance`,`Set up a good place to sew`],
+ need:[`Hand needles in a few sizes`,`All-purpose polyester thread: white, black, and a contrasting colour`,`Fabric scissors and small thread snips`,`Pins and a pincushion`,`Seam ripper`,`Thimble`,`Needle threader`,`Tape measure and chalk or a washable marker`,`Scrap cotton fabric (an old shirt or pillowcase)`],
+ steps:[
+  [`Lay out your kit`,`Put everything on a table and match it to the picture. Keep it together in one tin or box so it’s ready when a button pops. Your fabric scissors are for fabric only: paper dulls them fast.`,`kit`],
+  [`Learn the needle`,`A hand needle has a point, a shaft and an eye. Sizes run backwards: the bigger the number, the finer and shorter the needle. Sizes 7–9 “sharps” handle most clothing; go thicker (5–6) for denim and coats, finer (10) for silky shirts.`,`needle`,`Struggling to see the eye? Embroidery or “crewel” needles have long eyes that are much easier to thread.`],
+  [`Choose thread`,`Use all-purpose polyester (or cotton-covered polyester) for nearly everything: it is strong and has a little stretch. Match the garment colour; if you can’t, go one shade darker, which hides better than lighter. Save embroidery floss for decoration.`,null,`Buttons on coats and jeans: heavy-duty or “button” thread is worth having.`],
+  [`Learn four fabric words`,`The right side is the side that shows; the wrong side is the inside. The raw edge is the cut edge that frays. The seam line is where stitches go, and the seam allowance is the strip of fabric between the seam line and the raw edge, usually 1–1.5 cm (⅜–⅝ in).`,`terms`],
+  [`Set up your spot`,`Sit somewhere bright with a plain surface that contrasts with your fabric. Keep a small dish for pins and snipped threads. An iron nearby helps: pressing makes repairs look twice as neat.`,null],
+  [`Prepare practice fabric`,`Cut four squares about 20 cm (8 in) from a woven cotton like an old shirt or pillowcase. Avoid stretchy T-shirt fabric for now: it moves around while you learn. Thread for practice should contrast so you can see every stitch.`,null]
+ ],
+ mistakes:[[`Cutting paper with fabric scissors`,`Tie a ribbon on the fabric pair and keep a separate pair for everything else.`],[`Using a needle too thick for the fabric`,`A thick needle leaves visible holes in fine fabric. Pick a finer one (higher number).`],[`Practising on stretchy knit fabric`,`Start on stable woven cotton; knits come in the bonus lesson.`],[`Buying cheap, fuzzy thread`,`Budget thread snaps and tangles. A spool of good all-purpose thread costs little more.`]],
+ practice:[`Put your whole kit in one container`,`Cut four 20 cm (8 in) practice squares from woven cotton`,`Pick a contrasting thread for practice`,`Find the right side and wrong side of one of your garments`],
+ quiz:[
+  {q:`Which needle is the finest?`,o:[`Size 5`,`Size 7`,`Size 10`],a:2,w:`Needle sizes run backwards: higher numbers are finer.`},
+  {q:`You can’t find thread that exactly matches a navy shirt. What do you choose?`,o:[`A slightly lighter blue`,`A slightly darker navy or black`,`White, so it’s neutral`],a:1,w:`A shade darker blends in; lighter thread catches the light and shows.`},
+  {q:`What is the seam allowance?`,o:[`The fabric between the seam line and the raw edge`,`The gap you leave when stitching`,`How long your thread should be`],a:0,w:`It’s the strip beyond the stitches, usually 1–1.5 cm, which keeps the seam from pulling out.`}
+ ]},
+{id:'l2',short:'Knots',title:'Threading a needle and tying knots',time:'20 min',
+ blurb:`Every repair starts and ends the same way. Get these three moves smooth: thread, start knot, finishing knot. Then the rest is just stitches in between.`,
+ goals:[`Cut thread to a length that doesn’t tangle`,`Thread a needle by hand or with a threader`,`Choose single or double thread`,`Tie a quilter’s knot to start and a finishing knot to end`],
+ need:[`Needle, size 7–9`,`Contrasting thread`,`Sharp snips`,`Needle threader`,`A practice square`],
+ steps:[
+  [`Cut the right length`,`Pull off about 45–60 cm (18–24 in), roughly from your fingertips to your elbow and back again. It feels short, but long thread twists, knots and wears thin as it passes through the fabric again and again.`,`threadlen`],
+  [`Thread the needle`,`Snip the end at an angle with sharp scissors so it’s clean and pointed. Hold the needle eye up against a contrasting background and push the thread through. If it won’t go, push the threader’s wire through the eye, put the thread through the wire, then pull the wire back out.`,`threading`,`Licking the thread works but swells it. A clean fresh cut is better.`],
+  [`Single or double?`,`For seams, hems and anything that should look neat, use single thread: knot only the long end and leave a 10 cm (4 in) tail at the eye. For buttons and strength, pull the thread through until the ends meet and knot them together.`,`single`],
+  [`Tie a quilter’s knot`,`Hold the needle point up. Lay the thread end across the needle near the tip. Wrap the thread around the needle three times, pinch the wraps between thumb and finger, and pull the needle up through them. The wraps slide down into a neat knot at the end.`,`qknot`],
+  [`Test your knot`,`Push the needle up through your practice square from the back and pull until the knot stops. If it slips through the weave, tie a second knot on top of the first or use four wraps.`,null],
+  [`Tie a finishing knot`,`On the wrong side, take a tiny stitch through just a few threads of fabric and pull until a small loop is left. Pass the needle through the loop and pull snug so the knot sits right on the fabric. Repeat once, then trim, leaving a 5 mm (¼ in) tail.`,`endknot`,`Invisible alternative: take three tiny stitches on top of each other in the same spot.`]
+ ],
+ mistakes:[[`Knot pulls straight through the fabric`,`Make it bigger (more wraps or a second knot), or start with a tiny backstitch to anchor it.`],[`Thread keeps twisting into knots`,`Let the needle hang down and spin freely to untwist; use shorter thread.`],[`Finishing knot sits a few mm above the fabric`,`Guide the loop down with a pin or fingernail as you pull so it tightens against the fabric.`],[`Both strands slip out of the needle`,`With single thread, keep a longer tail, about 10 cm.`]],
+ practice:[`Thread a needle five times in a row (threader allowed)`,`Tie five quilter’s knots`,`Push up through a scrap and check the knot holds`,`Take three stitches and finish with a finishing knot`],
+ quiz:[
+  {q:`Which is a good working length of thread?`,o:[`About 20 cm`,`About 45–60 cm`,`About 1.5 m, so you don’t run out`],a:1,w:`45–60 cm is the sweet spot. Much longer tangles and frays.`},
+  {q:`You’re sewing on a coat button. Single or double thread?`,o:[`Single`,`Double`],a:1,w:`Double thread doubles the strength for buttons that take strain.`},
+  {q:`Where should a finishing knot sit?`,o:[`Snug against the wrong side of the fabric`,`About 1 cm above the fabric`,`On the right side, where you can check it`],a:0,w:`A knot right on the fabric keeps stitches tight and stays hidden.`}
+ ]},
+{id:'l3',short:'Stitches I',title:'Core stitches: running, basting, backstitch',time:'30 min',
+ blurb:`Three straight-line stitches that cover most repairs. Running stitch is quick, basting is temporary, and backstitch is the strong one: it looks like machine sewing.`,
+ goals:[`Sew an even running stitch`,`Baste layers together and remove the basting`,`Sew a strong, continuous backstitch`,`Read stitch diagrams: “up at 1, down at 2”`],
+ need:[`Threaded needle with a quilter’s knot`,`Two practice squares`,`Chalk and a ruler`,`Pins`],
+ steps:[
+  [`Mark a guide line`,`Draw three straight lines in chalk across a practice square, about 3 cm apart. Stitching to a line is how you get straight seams later.`,null],
+  [`Running stitch`,`Come up from the back at the right end of the line. Go down 3 mm (⅛ in) to the left, up 3 mm further on, and repeat. Once it feels easy, load two or three stitches onto the needle before pulling through by rocking the needle in and out.`,`running`,`Left-handed? Mirror every diagram and stitch left to right.`],
+  [`Basting stitch`,`Pin two squares together. Sew long running stitches, 1–2 cm (½–¾ in), in a contrasting thread, with a knot only at the start. Basting holds layers steady while you sew the real stitches. Afterwards, snip and pull it out.`,`basting`],
+  [`Start a backstitch`,`On the second line, come up at 1, one stitch length (about 3 mm) to the left of where you want to start. Go back down at the start point, 2. That’s one stitch.`,`back`],
+  [`Keep backstitching`,`Come up at 3, one stitch length ahead of your last stitch, then go back down into the same hole where the last stitch ended. Each new stitch touches the one before, making an unbroken line. Underneath, the stitches overlap.`,null,`Keep a gentle, even tension: pulling hard makes the fabric pucker.`],
+  [`Finish off`,`Push the needle to the wrong side and tie a finishing knot. Run your thumb along the stitches to smooth any puckers.`,null]
+ ],
+ mistakes:[[`Stitches of all different lengths`,`Slow down and look at the line; take smaller stitches until you’re consistent.`],[`Fabric puckers and gathers`,`You’re pulling too hard. Smooth the fabric along the thread after every few stitches.`],[`Gaps in the backstitch`,`Go back down into the exact hole where the last stitch ended.`],[`Basting won’t come out`,`Don’t knot the end of basting, and use long stitches.`]],
+ practice:[`Sew a 10 cm (4 in) row of running stitch`,`Baste two squares together, then remove the basting`,`Sew a 10 cm row of backstitch with no gaps`,`Turn it over and check the underside overlaps`],
+ quiz:[
+  {q:`Which of these is the strongest hand stitch?`,o:[`Running stitch`,`Basting`,`Backstitch`],a:2,w:`Backstitch doubles back on itself, so it holds like a machine seam.`},
+  {q:`What is basting for?`,o:[`Permanent seams`,`Temporarily holding layers in place`,`Finishing raw edges`],a:1,w:`Basting is temporary and comes out once the real stitches are in.`},
+  {q:`In a backstitch, where does the needle go down?`,o:[`Into the hole where the previous stitch ended`,`One stitch ahead`,`Anywhere along the line`],a:0,w:`Going back into the last hole is what makes the line continuous.`}
+ ]},
+{id:'l4',short:'Stitches II',title:'Core stitches: whip, ladder, slip, blanket',time:'35 min',
+ blurb:`Stitches that work on edges and folds. Whip stitch binds edges, ladder and slip stitch hide stitches in folds, and blanket stitch finishes edges and holds patches down.`,
+ goals:[`Whip stitch two edges together`,`Close a gap invisibly with ladder stitch`,`Understand slip stitch for hems`,`Sew an even blanket stitch along an edge`],
+ need:[`Threaded needle`,`Three practice squares`,`Iron (to press folds)`,`Pins`],
+ steps:[
+  [`Whip stitch`,`Hold two edges together. Push the needle through both layers from the back, 3–5 mm from the edge. Bring the thread over the top of the edge and go in again from the back, a few mm along. The thread wraps over the edge in neat slants.`,`whip`,`Overcast stitch is the same move on a single raw edge, to stop it fraying.`],
+  [`Ladder stitch`,`Fold and press the edges of two pieces under by 1 cm, folds facing each other. Take a 5 mm stitch inside one fold, cross straight over to the opposite fold and take a stitch there. After a few rungs, pull the thread: the folds meet and the stitches disappear.`,`ladder`],
+  [`Slip stitch`,`Slip stitch is the ladder’s cousin for hems: one side is a fold and the other is flat fabric. Pick up one or two threads of the garment, then slide the needle 6–10 mm inside the fold, and repeat. You’ll use it in the hems lesson.`,`slip`],
+  [`Blanket stitch`,`Working left to right, push the needle in from the front about 5 mm from the edge and bring the point out below the edge. Before pulling, loop the thread under the needle tip. Pull gently: you get an L-shaped stitch with thread running along the edge.`,`blanket`],
+  [`Keep the spacing even`,`Make all blanket legs the same height and gap; chalk a guideline 5 mm from the edge if it helps. Even spacing is what makes it look intentional, especially on a visible patch.`,null]
+ ],
+ mistakes:[[`Whip stitch curls the edge`,`You’re pulling too tight. Let the thread lie flat over the edge.`],[`Ladder rungs slant and show`,`Enter the opposite fold directly across from where you came out.`],[`Blanket stitch has no edge thread`,`Remember to loop the thread under the needle tip before pulling.`],[`Slip stitches dimple the front`,`Catch only one or two threads of the garment, and don’t pull tight.`]],
+ practice:[`Whip stitch two squares together along one edge`,`Close a 5 cm (2 in) gap between two pressed folds with ladder stitch`,`Blanket stitch along one raw edge`],
+ quiz:[
+  {q:`You need to close a seam from the outside so the stitches don’t show. Which stitch?`,o:[`Whip stitch`,`Ladder stitch`,`Blanket stitch`],a:1,w:`Ladder stitch hides inside the folds and pulls them together invisibly.`},
+  {q:`What’s the key move in blanket stitch?`,o:[`Looping the thread under the needle tip`,`Going back into the last hole`,`Taking very long stitches`],a:0,w:`The loop under the needle forms the thread along the edge.`},
+  {q:`In whip stitch, the needle goes in…`,o:[`From alternating sides`,`From the same side every time`,`Only through one layer`],a:1,w:`Always entering from the same side is what makes the thread wrap over the edge.`}
+ ]},
+{id:'l5',short:'Practice',title:'Practice project: sampler and pincushion',time:'45 min',
+ blurb:`Put every stitch together. First a sampler you can keep as a reference card, then a small pincushion that uses a real seam, corners, turning and an invisible closing: the same moves as many repairs.`,
+ goals:[`Sew each core stitch from memory`,`Sew a seam with a consistent seam allowance`,`Clip corners and turn a piece right side out`,`Close an opening invisibly`],
+ need:[`Two 12 cm (5 in) squares of cotton`,`One 20 cm (8 in) square for the sampler`,`Matching and contrasting thread`,`Pins, chalk, ruler`,`Stuffing: fabric scraps or cotton wool`],
+ steps:[
+  [`Stitch a sampler`,`On the large square, chalk three lines and sew one row each of running stitch, basting and backstitch. Blanket stitch along the bottom edge and whip stitch along a side. Label each row in pen. This is your reference card.`,`sampler`],
+  [`Pin the pincushion squares`,`Place the two small squares right sides together, edges matching, and pin. Chalk a line 1 cm (⅜ in) in from each edge: this is your seam line.`,null],
+  [`Backstitch the seam`,`Backstitch along the chalk line around the square, pivoting at the corners. Leave a 5 cm (2 in) gap in the middle of the last side for turning. Knot at both ends of the gap.`,`pincushion`],
+  [`Clip the corners`,`Snip off each corner diagonally, close to the stitches but not through them. This removes bulk so the corners turn out sharp.`,null],
+  [`Turn and stuff`,`Turn it right side out through the gap. Push the corners out gently with a pencil (not scissors). Press flat, folding the gap edges inward by 1 cm. Stuff it firmly.`,null],
+  [`Ladder stitch it shut`,`Close the gap with ladder stitch, pulling every few rungs. Knot and bury the tail by pushing the needle into the cushion and out a few cm away, then snip.`,null,`Burying the tail: pull the thread slightly as you snip and the end sinks out of sight.`]
+ ],
+ mistakes:[[`Seam allowance wanders`,`Chalk the line first and keep stitches on it.`],[`Corners come out round`,`Clip closer to the stitching and push the corners out from inside.`],[`Turning gap too small`,`Leave at least 5 cm; it’s easier to close a bigger gap neatly than to force fabric through.`],[`Visible stitches on the closing`,`Ladder rungs should go straight across; pull firmly to sink them.`]],
+ practice:[`Finish the sampler and label each row`,`Finish the pincushion and put your pins in it`],
+ quiz:[
+  {q:`Why do you clip the corners before turning?`,o:[`To make the seam stronger`,`To reduce bulk so corners turn out sharp`,`To make the gap bigger`],a:1,w:`Less fabric in the corner means a crisp point when it’s turned.`},
+  {q:`Pieces are pinned “right sides together”. What does that mean?`,o:[`The pretty sides face each other`,`The pretty sides face out`,`One of each`],a:0,w:`You sew on the inside, then turn it so the seam hides.`},
+  {q:`Which stitch closes the turning gap invisibly?`,o:[`Running stitch`,`Ladder stitch`,`Blanket stitch`],a:1,w:`Ladder stitch pulls two folds together with hidden stitches.`}
+ ]},
+{id:'l6',short:'Buttons',title:'Buttons: sew-through and shank',time:'30 min',
+ blurb:`The most common repair there is. A button sewn on properly has a little thread “shank” underneath so it fastens easily and doesn’t pop off again.`,
+ goals:[`Find exactly where a button goes`,`Sew on a two- or four-hole button with a thread shank`,`Sew on a shank button`,`Finish so the button lasts`],
+ need:[`Button (check inside seams or the hem for a spare)`,`Matching thread, doubled (heavy-duty for coats)`,`Needle, size 7–8`,`Toothpick or a pin`,`Chalk`,`Thimble`],
+ steps:[
+  [`Mark the spot`,`Look for the old thread holes. If none, line up with the buttons above and below, or button the garment and push a pin through the buttonhole into the fabric beneath. Mark with chalk.`,`btnmark`,`Horizontal buttonhole: mark at the outer end. Vertical (shirts): mark the middle.`],
+  [`Thread and anchor`,`Use double thread about 60 cm (24 in) before doubling, knotted. From the right side, take a small stitch right at the mark so the knot will hide under the button. Take a second small stitch to lock it.`,null],
+  [`Add a spacer`,`Hold the button on the mark and lay a toothpick across the top between the holes. Sew up through one hole, over the toothpick, down through the opposite hole. Repeat 4–6 times. The toothpick builds in slack.`,`btnspacer`],
+  [`Match the pattern`,`On a four-hole button, sew two parallel bars or a cross, whichever the other buttons use. Three or four passes per pair of holes with double thread is plenty; more clogs the holes.`,`btnholes`],
+  [`Wrap the shank`,`Remove the toothpick. Bring the needle up between the button and fabric, then wind the thread tightly around the stitches under the button 4–6 times. This post of thread is the shank.`,`btnwrap`],
+  [`Finish`,`Push the needle through to the wrong side and tie a finishing knot (or two). Trim the thread.`,null],
+  [`Shank buttons`,`Buttons with a loop on the back already have a shank. Skip the toothpick and stitch through the loop and fabric 4–6 times, lining the stitches up with the buttonhole direction. On coats, sew a small flat backing button on the inside at the same time to take the strain.`,`shankbtn`]
+ ],
+ mistakes:[[`Button sewn flat and tight`,`With no shank, the buttonhole fabric can’t fit underneath. Always use a spacer.`],[`Button doesn’t line up with its buttonhole`,`Mark through the buttonhole with the garment buttoned before sewing.`],[`Knot visible on the front`,`Start your knot where the button will cover it, or on the inside.`],[`Thread wears through again fast`,`Use doubled, good-quality thread, and wrap the shank firmly.`]],
+ practice:[`Sew a 2-hole button on a scrap with a shank`,`Sew a 4-hole button using the cross pattern`,`Sew a shank button`,`Replace a real button on one of your garments`],
+ quiz:[
+  {q:`What is the toothpick for?`,o:[`Keeping the button from spinning`,`Creating slack for a thread shank`,`Pushing the needle through`],a:1,w:`The slack becomes the shank so the buttonhole layer has room.`},
+  {q:`How do you find where the button goes if there are no old holes?`,o:[`Guess from the photo`,`Button up and mark through the buttonhole`,`Put it in the middle of the placket`],a:1,w:`Marking through the buttonhole guarantees they line up.`},
+  {q:`A coat button keeps tearing out. What helps?`,o:[`A small backing button on the inside`,`Single thread`,`Fewer stitches`],a:0,w:`A backing button spreads the strain so the fabric doesn’t rip.`}
+ ]},
+{id:'l7',short:'Hems',title:'Hems: blind hems and shortening trousers',time:'45 min',
+ blurb:`Fix a hem that’s dropped, then go further and shorten trousers and jeans. Blind hem stitches are almost invisible from the outside; jeans get a sturdy backstitch.`,
+ goals:[`Repair a fallen hem invisibly`,`Sew a blind hem stitch`,`Measure and mark an even new length`,`Shorten jeans or trousers with a double-fold hem`],
+ need:[`Matching thread (polyester); jeans topstitch thread is optional`,`Needle size 7–8 (size 5–6 for denim)`,`Pins, tape measure, chalk`,`Iron and ironing board`,`Seam ripper`,`Thimble`],
+ steps:[
+  [`Understand a hem`,`A hem is the bottom edge folded up twice: once to tuck the raw edge in, and again to set the depth. Stitches go near the inner fold.`,`hemx`],
+  [`Prep a fallen hem`,`Turn the garment inside out. Pull out loose threads with the seam ripper and tie off the cut ends of the old stitching so it doesn’t keep unravelling. Press the hem back along its original fold and pin.`,null],
+  [`Blind hem stitch`,`Fold the hem edge back about 5 mm towards you. Take a tiny bite of just 1–2 threads in the garment, then a small bite in the hem edge about 1 cm further along. Alternate. Overlap the old stitching by 2–3 cm at each end.`,`blindhem`,`Slip stitch works here too, for a hem with a pressed fold.`],
+  [`Press it`,`Let the hem fall back and press from the inside. Pressing sinks the stitches and makes the repair disappear.`,null],
+  [`Mark the new length`,`To shorten, try the trousers on with the shoes you’ll wear. Fold up to the length you want and pin. Take them off, measure from the old hem to the pin line, and mark the same measurement on both legs.`,`jeans`],
+  [`Add the allowance and cut`,`Below your new-length line, add a hem allowance: 3 cm (1¼ in) for jeans (two 1.5 cm folds), or 4–5 cm for trousers. Chalk this cut line all the way round, and cut.`,null,`Measure twice, cut once. You can always shorten again but never put fabric back.`],
+  [`Fold, press and sew`,`Fold up 1.5 cm and press, then fold again on the length line and press. For jeans, backstitch through all layers near the inner fold with sturdy thread, using a thimble at the thick side seams. For trousers, blind hem stitch.`,null,`Bulky side seams on jeans? Tapping them flat with a hammer first makes them easier to sew.`]
+ ],
+ mistakes:[[`Dimples show on the outside`,`Pick up only 1–2 threads of the garment and keep the tension loose.`],[`Legs end up different lengths`,`Measure both legs from the same reference point, the old hem or the floor.`],[`Hem looks lumpy`,`Press every fold before stitching, and again at the end.`],[`New stitches unravel at the ends`,`Overlap the old stitching and knot securely.`]],
+ practice:[`Hem one edge of a practice square with a double fold and blind hem stitch`,`Repair a fallen hem on a real garment`,`Optional: shorten a pair of trousers or jeans`],
+ quiz:[
+  {q:`Why fold the hem twice?`,o:[`To make it heavier`,`To tuck the raw edge inside so it can’t fray`,`It’s only decorative`],a:1,w:`The first fold hides the raw edge, the second sets the hem depth.`},
+  {q:`How much of the garment do you pick up in a blind hem stitch?`,o:[`1–2 threads`,`About 5 mm`,`All layers`],a:0,w:`A tiny bite keeps the stitches invisible from the front.`},
+  {q:`For jeans with a 1.5 cm + 1.5 cm hem, how much do you leave below the new length line?`,o:[`1.5 cm`,`3 cm`,`6 cm`],a:1,w:`Two folds of 1.5 cm need 3 cm of fabric below the finished length.`}
+ ]},
+{id:'l8',short:'Seams',title:'Seams: fixing split seams',time:'30 min',
+ blurb:`A split seam is when the stitches break but the fabric is fine: underarms, crotches, side seams. It’s one of the easiest, most satisfying repairs once you know which side to work from.`,
+ goals:[`Tell a split seam from a tear`,`Repair a seam from the inside with backstitch`,`Repair a seam from the outside with ladder stitch`,`Reinforce high-strain seams`],
+ need:[`Matching thread`,`Needle size 8 (finer for silky fabrics)`,`Pins`,`Seam ripper and snips`,`Iron`],
+ steps:[
+  [`Diagnose`,`Look closely: if the fabric edges are intact and only the stitches are broken, it’s a split seam. If the fabric itself is ripped, go to the tears lesson.`,null],
+  [`Prepare from the inside`,`Turn the garment inside out. Trim loose broken threads. Line up the two seam allowances exactly as they were and pin across the gap, matching the old stitch line.`,null],
+  [`Backstitch along the old line`,`Start 2 cm (¾ in) into the intact stitching before the gap and backstitch along the original line, using small 2–3 mm stitches. Carry on 2 cm past the gap into the good stitching at the other end, then knot.`,`seam`,`Check underneath as you go so you don’t catch a pocket or lining.`],
+  [`Press`,`Press the seam allowances the way the rest of the seam lies, open or to one side. Turn right side out and check that it lies flat.`,null],
+  [`From the outside`,`If you can’t reach the inside (a lined jacket, a bag, a cushion), turn the seam edges under along their original folds and close them with ladder stitch from the outside, extending into the intact seam at both ends.`,`ladder`],
+  [`Strain points`,`For crotch and underarm seams, sew a second row of backstitch just inside the first. On stretchy fabric, keep the tension a little loose so the seam can still stretch without snapping.`,null]
+ ],
+ mistakes:[[`The seam splits again at the ends`,`Overlap 2 cm into the good stitching at both ends.`],[`A bump or pucker where the repair is`,`Follow the old stitch line exactly; don’t drift into the seam allowance.`],[`Accidentally sewing the pocket or lining in`,`Feel underneath before every few stitches.`],[`Repair snaps on stretchy fabric`,`Use polyester thread and leave a little slack in each stitch.`]],
+ practice:[`Backstitch a seam joining two scraps, then snip 3 cm of it open`,`Repair it from the inside, overlapping 2 cm each end`,`Fix a real split seam on a garment`],
+ quiz:[
+  {q:`How far should your repair stitches extend into the intact seam?`,o:[`Not at all`,`About 2 cm each side`,`To the end of the seam`],a:1,w:`2 cm of overlap locks the repair into the strong part of the seam.`},
+  {q:`Which stitch for repairing a seam from the inside?`,o:[`Running`,`Basting`,`Backstitch`],a:2,w:`Backstitch is strong and looks like the original machine stitching.`},
+  {q:`The lining of a jacket has split and you can’t get inside. What do you do?`,o:[`Ladder stitch from the outside`,`Whip stitch over it`,`Patch it`],a:0,w:`Ladder stitch closes folded edges invisibly from the outside.`}
+ ]},
+{id:'l9',short:'Tears & holes',title:'Tears and holes: backing, patching and darning',time:'50 min',
+ blurb:`Holes and tears need new support, not just stitches. Learn to pick the right fix by size, then back a tear, apply a patch, and darn a small hole in woven fabric.`,
+ goals:[`Choose darning, backing or patching by the damage`,`Stabilise a tear with a backing and close it`,`Sew a neat outside patch`,`Darn a small hole by weaving`],
+ need:[`Iron-on interfacing or thin cotton for backing`,`Patch fabric (pre-washed), similar weight to the garment`,`Matching or contrasting thread`,`Needle size 7–8`,`Pins, chalk, scissors`,`Iron`],
+ steps:[
+  [`Pick the fix`,`Small hole under 1 cm (⅜ in): darn it. A clean tear where the fabric is still strong around it: back it and stitch it. A big hole or a worn, thin area like a knee: patch it.`,`tears`],
+  [`Tidy, don’t trim`,`Snip off loose threads, but don’t cut away fabric. Every thread still there helps the repair.`,null],
+  [`Back a tear`,`Cut a piece of iron-on interfacing 1–2 cm bigger than the tear all round. Lay the edges of the tear together on the inside and iron the backing on. Then close the tear with tiny stitches across it, or rows of small running stitches back and forth through both layers.`,`tearback`],
+  [`Cut and prepare a patch`,`Cut a patch 2 cm (¾ in) bigger than the damage on every side and round the corners. Fold the edges under 1 cm and press. Felt or another non-fraying fabric can skip the fold and use blanket stitch instead.`,null,`Pre-wash patch fabric so it doesn’t shrink and pucker later.`],
+  [`Sew the patch`,`Pin or baste it over the hole. Whip stitch (or blanket stitch) all around the folded edge, catching the garment beneath. For a worn knee, add a few rows of running stitch across the patch to anchor it.`,`patch`],
+  [`Darn a small hole`,`Outline a box around the hole with small running stitches, 1 cm into sound fabric. Lay threads across in one direction, close together. Then weave threads the other way, over one and under one, alternating each row. Keep it flat, not tight.`,`darn`]
+ ],
+ mistakes:[[`Patch too small`,`Stitching into weak fabric just makes a new tear. Go 2 cm into sound fabric.`],[`Puckering around the repair`,`Ease off the tension and press as you go.`],[`Darn is a hard lump`,`Use thread no thicker than the fabric’s, and don’t pull the weave tight.`],[`Patch shrinks after washing`,`Always pre-wash patch fabric.`]],
+ practice:[`Cut a 2 cm slit in a scrap, back it and stitch it closed`,`Cut a hole in a scrap and sew an outside patch`,`Darn a 1 cm hole in a scrap`],
+ quiz:[
+  {q:`A worn-through knee on jeans: which repair?`,o:[`Darn`,`Patch`,`Ladder stitch`],a:1,w:`Big or worn areas need new fabric: a patch.`},
+  {q:`How much bigger than the damage should a patch be?`,o:[`It should be the same size`,`About 2 cm all round`,`10 cm all round`],a:1,w:`You need to stitch into sound fabric, about 2 cm beyond the damage.`},
+  {q:`In darning, the second set of threads…`,o:[`Lies on top of the first`,`Weaves over one, under one`,`Goes diagonally`],a:1,w:`Weaving makes new cloth across the hole.`}
+ ]},
+{id:'l10',short:'Knits',bonus:true,title:'Bonus: knits and socks',time:'30 min',
+ blurb:`Optional. Knit fabric stretches, so repairs need to stretch with it. Darn a sock, fix a knit seam and deal with snags.`,
+ goals:[`Darn a sock heel or toe`,`Repair a seam in a stretchy knit`,`Fix a snag without cutting it`],
+ need:[`Darning mushroom (or a light bulb or orange)`,`Yarn or thread similar to the sock’s weight`,`Ballpoint or blunt darning needle`,`Pins`],
+ steps:[
+  [`Set up the sock`,`Slide the darning mushroom inside the sock under the hole or thin patch and gather the sock around the handle so the area is smooth but not stretched.`,`sock`],
+  [`Darn it`,`Same as woven darning, but looser: outline 1 cm into good fabric, lay threads one way, then weave the other way. Leave small loops at each turn so the darn can stretch.`,null,`Darn thin spots before they turn into holes; it’s much quicker.`],
+  [`Knit seams`,`Use ladder stitch or backstitch with polyester thread, keep the tension slightly loose, and stretch the seam gently every few centimetres to check it gives.`,null],
+  [`Snags`,`Never cut a snag. Push a needle or fine crochet hook through right next to the loop from the inside, pull the loop through to the wrong side, and ease the puckered stitches back with a pin.`,`snag`]
+ ],
+ mistakes:[[`The darn won’t stretch`,`Leave little loops at the turns and don’t weave tightly.`],[`Seam threads snap on a sweater`,`Loosen the tension and use polyester thread.`],[`Snag turned into a hole`,`Never cut snags; pull them to the inside.`]],
+ practice:[`Darn a thin spot on an old sock`,`Pull a snag on a knit through to the inside`],
+ quiz:[
+  {q:`Why leave small loops at each turn when darning a sock?`,o:[`So the darn can stretch`,`To save yarn`,`To make it thicker`],a:0,w:`Knits stretch; a tight darn would pull or tear.`},
+  {q:`What do you do with a snag?`,o:[`Snip it off`,`Pull it through to the inside`,`Glue it`],a:1,w:`Cutting it can unravel the knit. Pull it to the back instead.`}
+ ]},
+{id:'l11',short:'Capstone',title:'Capstone: real repairs',time:'Your pace',capstone:true,
+ blurb:`Time to fix your actual clothes. Each project below is a mini repair using skills from earlier lessons. Tick off each step as you go; finish the core four and you’ve got the course.`,
+ goals:[`Plan a repair: diagnose, choose the method, gather supplies`,`Complete real repairs from start to finish`,`Build a habit: fix things when they first break`],
+ need:[`Your kit`,`The garments that need fixing`,`Iron`],
+ steps:[
+  [`Project 1: replace a shirt button`,`Mark through the buttonhole, double thread, toothpick spacer, 4–6 passes, wrap a shank, knot inside. Check the shirt for a spare button sewn on the inside seam first. Uses: lesson 6.`,`btnspacer`],
+  [`Project 2: fix a fallen trouser or skirt hem`,`Turn inside out, tie off old threads, press back on the fold, blind hem stitch overlapping the old stitches, press. Uses: lessons 3, 4 and 7.`,`blindhem`],
+  [`Project 3: repair a split seam`,`Diagnose, turn inside out, pin, backstitch along the old line with 2 cm overlap both ends, add a second row at strain points, press. Uses: lessons 3 and 8.`,`seam`],
+  [`Project 4: patch or back a hole`,`Choose by size: back a tear or patch a hole. Pre-wash the patch, 2 cm bigger all round, turn edges under, whip stitch round. Uses: lessons 4 and 9.`,`patch`],
+  [`Stretch project: shorten jeans`,`Try on, mark, measure both legs, add 3 cm, cut, double fold, press, backstitch with sturdy thread. Uses: lesson 7.`,`jeans`],
+  [`Bonus project: darn a sock`,`Mushroom inside, outline, lay threads, weave loosely. Uses: lesson 10.`,`sock`]
+ ],
+ mistakes:[[`Starting before diagnosing`,`Look closely first: split seam or tear? Small hole or worn area?`],[`Skipping the iron`,`Pressing is half of what makes a repair look professional.`],[`Waiting until it’s worse`,`Fix holes, seams and loose buttons as soon as you notice them.`]],
+ practice:[`Project 1 done: button replaced`,`Project 2 done: hem repaired`,`Project 3 done: seam repaired`,`Project 4 done: hole patched or tear backed`,`Stretch: jeans shortened`,`Bonus: sock darned`],
+ quiz:[
+  {q:`The underarm of a T-shirt has opened along the seam, fabric intact. Best fix?`,o:[`Patch`,`Backstitch from the inside along the old line`,`Darn`],a:1,w:`It’s a split seam: restitch the seam, overlapping 2 cm.`},
+  {q:`A coat button hangs loose on long threads. What do you do?`,o:[`Knot the loose thread`,`Remove it and sew it back with a shank and backing button`,`Glue it`],a:1,w:`Start fresh with doubled thread, a shank, and a backing button for the strain.`},
+  {q:`A 5 mm moth hole in a wool skirt (woven). Which fix?`,o:[`Darn`,`Patch`,`Shorten the skirt`],a:0,w:`Under 1 cm: a small, flat darn.`}
+ ]}
+];
+
+/* ---------- state ---------- */
+/* ---------- video tutorials (YouTube, open in a new tab); [title, channel, id] or [title, null, search] ---------- */
+const V={"l1": [["A beginner’s complete guide to hand stitches", "Ash L G", "EGfRN0Jue2M"], ["How to thread a needle for hand sewing", "Stitch My Style", "S6u173Ap2mc"], ["Right side vs wrong side of fabric", null, "right side wrong side of fabric seam allowance beginners"]], "l2": [["Thread a needle and tie a knot", "Simmer & Stitch", "tQ4HDQGWf4Y"], ["Quilter’s knot, without dropping the needle", "Helene Knott", "UEmhplSB5Ns"], ["Thread, quilter’s knot and ending the thread (left and right-handed)", "Ariane Zurcher", "VwpDC7w4IE0"], ["How to tie off", "CyberSeams", "AhEUqBSgwjI"]], "l3": [["Running, basting, backstitch and knots", "TheVintageHomeSewist", "oq--PxD3nys"], ["Running stitch and hand basting", "Rokolee DIY", "Y862UI8fPhM"], ["Basting, running and back stitch", "Angela Bacskocky", "yNfEwewK8ZA"]], "l4": [["Whip stitch for beginners", "Veloria Threads", "btbfXKPfzio"], ["Ladder (invisible) stitch, step by step", "Slew Living", "iMTUmKtXnOQ"], ["Slip stitch and blind hem", "Craftsy", "jlHyqT4K-p0"], ["Blanket stitch for beginners", "DIY4YOU", "S9o_TWcJ5Vs"]], "l5": [["Hand-sewn pincushion", "Alamanda Textiles", "TWLTx78qvdo"], ["Stitch guide to keep beside your sampler", "Ash L G", "EGfRN0Jue2M"]], "l6": [["Sew on a button with a thread shank", "Positively Jane", "NPruPx2BuOU"], ["2-hole, 4-hole and shank buttons", "Hello Sewing", "k-t02ewDfAg"], ["Coat button with a backing button", null, "sew coat button with backing button by hand"]], "l7": [["The blind hem stitch", "Sew Anastasia", "NUnRsRvr5gs"], ["Hem trousers by hand with a blind stitch", "Elegant Stitch Style", "5i5cNC1bMXA"], ["Hem jeans without a sewing machine", "Sewing & Repair with Mike", "gtQULNkl7n0"], ["Hem jeans by hand, keeping the original hem", "Aida’s Tailoring", "2weIGTmHmCQ"]], "l8": [["Mend a seam with backstitch", "Repair What You Wear", "lAN5f23w1Ro"], ["Repair seams in clothing", "Rokolee DIY", "mfYadNBXb6Y"], ["Invisible stitch for torn seams", "ArtOfClay", "mlv7K0sDtGI"], ["Repair a torn jeans seam", "Fix & Stitch", "WFQUG8czwkE"]], "l9": [["Quick repair with iron-on interfacing", "Artexic", "dzAtmgqBEOM"], ["Sew a patch over a hole", "Cinderella Sew", "zjk2g24I-Qk"], ["Patch a hole in jeans", "Cinderella Sew", "pAK2nj_R_po"], ["Darning stitch by hand", "Sewing Inspo", "edxA7Rlv3cM"]], "l10": [["How to darn a sock", "Open Studio Patterns", "7pdDY4dLKdo"], ["Using a mushroom darner", "Minerva", "Evq7YHOFuCk"], ["Fix a snag in a sweater", "Little Star CC", "tYvXFEj6EEI"], ["Fix a sweater seam coming apart", "All2share", "DHwOhEP8LVA"]], "l11": [["5 hand stitches to fix and decorate holes", "Jady Kreativ", "i5gVRaaQyGI"], ["5 ways to darn holes (visible mending)", "Jady Kreativ", "zlfnJlokzZQ"], ["How to patch and hand mend your clothes", "The Sustainability Enthusiast", "HMqMy13JoSU"]]};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vidHtml=l=>{const v=V[l.id];if(!v)return '';return `<section class="s"><h2>Watch it done</h2><p class="mute">Short videos from YouTube creators. They open in a new tab; compare what you see with the diagrams above. Where no single video fit well, the link runs a YouTube search instead.</p><ul class="vids">${v.map(([t,ch,x])=>`<li><a href="${ch?'https://www.youtube.com/watch?v='+encodeURIComponent(x):'https://www.youtube.com/results?search_query='+encodeURIComponent(x)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5"/><path d="M10 8.5v7l6-3.5z"/></svg><span>${esc(t)}<small>${ch?esc(ch):'YouTube search'}</small></span></a></li>`).join('')}</ul></section>`};
+
+const KEY='sewcourse.v1';
+let S={done:{},steps:{},checks:{},quiz:{},open:{}};
+const load=o=>{for(const k of Object.keys(S))if(o&&typeof o[k]==='object'&&o[k])S[k]={...S[k],...o[k]}};
+try{load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let docRef=null,rt=null;
+const syncEl=document.getElementById('sync');
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(docRef){clearTimeout(rt);rt=setTimeout(()=>{docRef.set({s:JSON.stringify(S),t:Date.now()}).catch(()=>{syncEl.textContent='Saved in this browser (account sync failed, will retry on next change).'})},600)}
+}
+
+
+/* ---------- install as an app ---------- */
+let deferredPrompt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installHint(){
+ let hide=false;try{hide=localStorage.getItem('sewcourse.hideinstall')==='1'}catch(e){}
+ if(standalone()||hide)return '';
+ if(deferredPrompt)return `<div class="inst"><span>Keep the course on your home screen, and use it offline.</span><button class="btn small" data-act="install" style="text-decoration:none;background:#fff;color:#1f4b7a">Install app</button><button data-act="hideinstall">Not now</button></div>`;
+ if(ios)return `<div class="inst"><span>Tip: tap <b>Share</b>, then <b>Add to Home Screen</b> to keep this course as an app. It works offline too.</span><button data-act="hideinstall">Got it</button></div>`;
+ return '';
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;render()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='install'&&deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(x){}deferredPrompt=null;render()}
+ if(b.dataset.act==='hideinstall'){try{localStorage.setItem('sewcourse.hideinstall','1')}catch(x){}render()}
+});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ---------- logic ---------- */
+const idx=id=>L.findIndex(l=>l.id===id);
+const core=L.filter(l=>!l.bonus);
+function prevCore(i){for(let j=i-1;j>=0;j--)if(!L[j].bonus||L[i].bonus)return L[j];return null}
+function unlocked(i){const p=prevCore(i);return !p||S.done[p.id]||S.done[L[i].id]||S.open[L[i].id]}
+function stepCount(l){return l.steps.length}
+function stepsDone(l){return l.steps.filter((_,k)=>S.steps[l.id+':'+k]).length}
+function pct(){return Math.round(core.filter(l=>S.done[l.id]).length/core.length*100)}
+function nextLesson(){return L.find(l=>!l.bonus&&!S.done[l.id])||L.find(l=>!S.done[l.id])||L[L.length-1]}
+function quizScore(l){const a=S.quiz[l.id]||{};return l.quiz.filter((q,k)=>a[k]===q.a).length}
+
+const btnSvg=(cls,done)=>`<svg viewBox="0 0 56 56" aria-hidden="true"><circle class="b" cx="28" cy="28" r="25"/><circle class="r" cx="28" cy="28" r="18"/>${[[22,22],[34,22],[22,34],[34,34]].map(([x,y])=>`<circle class="h" cx="${x}" cy="${y}" r="3.2"/>`).join('')}${done?'<path class="x" d="M22 22L34 34M34 22L22 34"/>':''}</svg>`;
+
+function home(){
+ const nx=nextLesson(),p=pct(),started=Object.keys(S.done).length||Object.keys(S.steps).length;
+ return `<header class="hero band"><div class="wrap"><div>
+  <h1>Hand sewing, from first knot to real repairs</h1>
+  <p>Eleven short lessons with step-by-step diagrams. Learn the core stitches on scrap fabric, then fix buttons, hems, seams and holes in your own clothes.</p>
+  <div class="meter" aria-label="Course progress"><i style="width:${p}%"></i></div>
+  <div>${p}% of the core course complete · ${core.filter(l=>S.done[l.id]).length} of ${core.length} lessons</div>
+  <div class="row"><a class="btn" href="#lesson-${idx(nx.id)+1}">${started?'Continue':'Start'}: ${nx.short==='Capstone'?'Capstone':'Lesson '+(idx(nx.id)+1)}</a><a class="btn ghost" href="#lessons">All lessons</a></div>${installHint()}
+ </div>
+ <ol class="map" aria-label="Course map">${L.map((l,i)=>{const d=S.done[l.id],u=unlocked(i),c=l===nx;return `<li class="${d?'done':c?'cur':u?'':'lock'} ${l.bonus?'bonus':''}"><a href="#lesson-${i+1}" aria-label="Lesson ${i+1}: ${l.title}${d?' (complete)':u?'':' (locked)'}">${btnSvg('',d)}<span>${i+1}. ${l.short}</span></a></li>`}).join('')}</ol>
+ </div></header>
+ <main class="band" id="lessons"><div class="wrap"><h2>Lessons</h2>
+ <p class="mute">Each lesson unlocks when you finish the one before. You can still open any lesson early.</p>
+ <div class="list">${L.map((l,i)=>{const d=S.done[l.id],u=unlocked(i),sd=stepsDone(l);return `<a class="lc ${d?'done':''}" href="#lesson-${i+1}"><div class="n">${d?'✓':i+1}</div><div><h3>${l.title}</h3><p class="mute">${l.blurb.split('. ')[0]}.</p>
+  <span class="tag ${d?'ok':''}">${d?'Complete':u?(sd?'In progress':'Ready'):'Locked'}</span><span class="tag">${l.time}</span>${l.bonus?'<span class="tag">Optional</span>':''}
+  <div class="bar"><i style="width:${Math.round(sd/stepCount(l)*100)}%"></i></div></div></a>`}).join('')}</div></div></main>`;
+}
+
+function ck(key,label){const on=!!S.checks[key];return `<li><label class="ck ${on?'on':''}"><input type="checkbox" data-ck="${key}" ${on?'checked':''}><span>${label}</span></label></li>`}
+
+function lesson(i){
+ const l=L[i],d=S.done[l.id],sd=stepsDone(l),qa=S.quiz[l.id]||{},qs=quizScore(l),nx=L[i+1];
+ const side=`<nav class="side" aria-label="Lessons"><ol>${L.map((x,j)=>`<li><a href="#lesson-${j+1}" class="${j===i?'on':''}"><span class="dot ${S.done[x.id]?'d':unlocked(j)?'':'l'}">${S.done[x.id]?'✓':j+1}</span>${x.title}</a></li>`).join('')}</ol></nav>`;
+ return `<div class="top"><a href="#home">← Course</a><span class="t">Lesson ${i+1} of ${L.length} · ${l.title}</span><div class="meter"><i style="width:${pct()}%"></i></div></div>
+ <div class="lay">${side}<main>
+ <div class="lhead"><div class="k">Lesson ${i+1}${l.bonus?' · optional':''} · ${l.time}</div><h1>${l.title}</h1><p>${l.blurb}</p>
+  <div class="row"><button class="btn" data-act="focus" data-i="${firstOpenStep(l)}">${sd?'Resume':'Start'} step by step</button><span class="mute">${sd} of ${stepCount(l)} steps ticked${d?' · lesson complete':''}</span></div></div>
+ <section class="s"><h2>What you’ll learn</h2><ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
+ <section class="s"><h2>You’ll need</h2><ul class="checks">${l.need.map((n,k)=>ck(l.id+':need:'+k,n)).join('')}</ul></section>
+ <section class="s"><h2>${l.capstone?'Projects':'Steps'}</h2>${l.steps.map((s,k)=>stepHtml(l,s,k)).join('')}</section>
+ ${vidHtml(l)}
+ <section class="s"><h2>Common mistakes</h2><ul class="mist">${l.mistakes.map(([m,f])=>`<li><div><b>Problem</b>${m}</div><div><b>Fix</b>${f}</div></li>`).join('')}</ul></section>
+ <section class="s"><h2>${l.capstone?'Repair checklist':'Practice exercise'}</h2><ul class="checks">${l.practice.map((p,k)=>ck(l.id+':pr:'+k,p)).join('')}</ul></section>
+ <section class="s"><h2>Knowledge check</h2><p class="mute">${qs} of ${l.quiz.length} correct${Object.keys(qa).length?` · <button class="btn small ghost" data-act="requiz">Try again</button>`:''}</p>
+ ${l.quiz.map((q,k)=>{const ans=qa[k];const has=ans!==undefined;return `<div class="q"><p>${k+1}. ${q.q}</p><div class="opts">${q.o.map((o,m)=>`<button class="opt ${has&&m===q.a?'right':''} ${has&&m===ans&&ans!==q.a?'wrong':''}" data-act="ans" data-q="${k}" data-o="${m}" ${has?'aria-disabled="true"':''}>${o}${has&&m===q.a?' ✓':''}</button>`).join('')}</div>${has?`<p class="why"><b>${ans===q.a?'Right.':'Not quite.'}</b> ${q.w}</p>`:''}</div>`}).join('')}</section>
+ <div class="finish">${d?`<p class="msg"><b>Lesson complete.</b> ${nx?'The next lesson is unlocked.':'You finished the course. Keep your kit handy!'}</p>`:`<p class="msg mute">${qs<l.quiz.length?'Tip: get every quiz question right before marking complete.':'Nice work: ready to mark it complete.'}</p>`}
+  <button class="btn ${d?'ghost':''}" data-act="complete">${d?'Mark as not complete':'Mark lesson complete'}</button>
+  ${nx?`<a class="btn ghost" href="#lesson-${i+2}">Next: ${nx.title} →</a>`:`<a class="btn ghost" href="#home">Back to course</a>`}</div>
+ </main></div>`;
+}
+function firstOpenStep(l){const k=l.steps.findIndex((_,k)=>!S.steps[l.id+':'+k]);return k<0?0:k}
+function stepHtml(l,s,k){const [t,b,dg,tip]=s,on=!!S.steps[l.id+':'+k];
+ const text=`<div><h3><b>${k+1}</b>${t}</h3><p>${b}</p>${tip?`<p class="tip">${tip}</p>`:''}<label class="ck ${on?'on':''}" style="display:inline-flex"><input type="checkbox" data-st="${l.id}:${k}" ${on?'checked':''}><span>Done</span></label></div>`;
+ return `<div class="step ${on?'done':''}" ${dg?'':'style="grid-template-columns:minmax(0,1fr)"'}>${dg?`<figure class="fig" style="margin:0">${D[dg]()}</figure>`:''}${text}</div>`}
+
+function gate(i){const l=L[i],p=prevCore(i);return `<div class="top"><a href="#home">← Course</a><span class="t">Lesson ${i+1} · ${l.title}</span></div>
+ <div class="band"><div class="gate"><h1>${l.title}</h1><p>This lesson builds on <b>${p.title}</b>. Finish that first for the smoothest path, or jump ahead if you already know it.</p>
+ <div class="row"><a class="btn" href="#lesson-${idx(p.id)+1}">Go to ${p.short}</a><button class="btn ghost" data-act="unlock" data-id="${l.id}">Open anyway</button></div></div></div>`}
+
+/* ---------- focus mode ---------- */
+let fm=null;
+const fmEl=document.getElementById('fm');
+function drawFm(){
+ if(!fm){fmEl.innerHTML='';document.body.style.overflow='';return}
+ const l=L[fm.i],s=l.steps[fm.k],on=!!S.steps[l.id+':'+fm.k],last=fm.k===l.steps.length-1;
+ fmEl.innerHTML=`<div class="fm" role="dialog" aria-modal="true" aria-label="Step by step"><header><span class="t">Step ${fm.k+1} of ${l.steps.length}</span><button data-act="fmclose">Close</button></header>
+ <main><div class="in">${s[2]?`<figure class="fig" style="margin:0">${D[s[2]]()}</figure>`:''}<div style="${s[2]?'':'grid-column:1/-1;max-width:640px'}"><div class="mute">${l.title}</div><h2>${s[0]}</h2><p>${s[1]}</p>${s[3]?`<p class="tip">${s[3]}</p>`:''}${on?'<p class="mute">✓ Ticked as done</p>':''}</div></div></main>
+ <nav><button class="btn ghost" data-act="fmprev" ${fm.k?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" data-act="fmnext">${last?'Done, finish':'Done, next step →'}</button></nav></div>`;
+ document.body.style.overflow='hidden';
+ fmEl.querySelector('[data-act=fmnext]').focus();
+}
+
+/* ---------- render & routing ---------- */
+const app=document.getElementById('app');
+let lastRoute='';
+function route(){const m=location.hash.match(/^#lesson-(\d+)$/);return m&&L[+m[1]-1]?+m[1]-1:-1}
+function render(){
+ const i=route(),r=location.hash;const y=window.scrollY;
+ app.innerHTML=i<0?home():unlocked(i)?lesson(i):gate(i);
+ if(r!==lastRoute){if(r==='#lessons'){const el=document.getElementById('lessons');el&&el.scrollIntoView()}else window.scrollTo(0,0);lastRoute=r}else window.scrollTo(0,y);
+ document.title=i<0?'Hand sewing course':`${L[i].title} · Hand sewing course`;
+}
+window.addEventListener('hashchange',()=>{fm=null;drawFm();render()});
+
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.ck){if(t.checked)S.checks[t.dataset.ck]=true;else delete S.checks[t.dataset.ck];save();t.closest('.ck').classList.toggle('on',t.checked)}
+ if(t.dataset.st){if(t.checked)S.steps[t.dataset.st]=true;else delete S.steps[t.dataset.st];save();render()}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=route();
+ if(a==='focus'){fm={i,k:+b.dataset.i};drawFm()}
+ else if(a==='fmclose'){fm=null;drawFm();render()}
+ else if(a==='fmprev'&&fm&&fm.k>0){fm.k--;drawFm()}
+ else if(a==='fmnext'&&fm){const l=L[fm.i];S.steps[l.id+':'+fm.k]=true;save();if(fm.k<l.steps.length-1){fm.k++;drawFm()}else{fm=null;drawFm();render()}}
+ else if(a==='ans'){if(b.getAttribute('aria-disabled'))return;const l=L[i];S.quiz[l.id]={...(S.quiz[l.id]||{}),[b.dataset.q]:+b.dataset.o};save();render()}
+ else if(a==='requiz'){delete S.quiz[L[i].id];save();render()}
+ else if(a==='complete'){const l=L[i];if(S.done[l.id])delete S.done[l.id];else S.done[l.id]=true;save();render()}
+ else if(a==='unlock'){S.open[b.dataset.id]=true;save();render()}
+});
+document.addEventListener('keydown',e=>{if(!fm)return;
+ if(e.key==='Escape'){fm=null;drawFm();render()}
+ else if(e.key==='ArrowRight'){const n=fmEl.querySelector('[data-act=fmnext]');n&&n.click()}
+ else if(e.key==='ArrowLeft'&&fm.k>0){fm.k--;drawFm()}
+});
+render();
+}
+</script>
+</body>
+</html>
