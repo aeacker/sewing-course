@@ -142,6 +142,34 @@ section.s h2{font-size:26px;margin-bottom:14px}
 .vplay:hover .pb{filter:brightness(1.1)}
 .vm{padding:10px 14px 12px}.vids .vm a{display:inline;min-height:0;padding:0;background:none;border:0;border-radius:0;font-weight:400;text-decoration:underline;color:inherit}.vm b{display:block}.vm small{color:var(--mute);font-size:14px}
 .vids svg{flex:none;width:30px;height:30px}.vids rect{fill:var(--acc)}.vids path{fill:var(--accink)}
+.lead{font-size:18px;max-width:42em;margin:0 0 18px}
+.fit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.fit>div{background:var(--card);border-radius:14px;padding:14px 18px}
+.fit h3,.crit h3{font-size:17px;margin:0 0 8px}.fit p{margin:0 0 6px}.fit a{color:var(--acct);font-weight:700}
+.unit{font-weight:700}
+.warm{border-bottom:0}.warm h2{font-size:20px!important;margin-bottom:6px!important}
+.warm p{margin:0;padding:14px 18px;border-radius:14px;background:var(--fab);max-width:46em}
+.ph{display:flex;gap:10px;align-items:center;font-size:18px;margin:18px 0 10px}
+.ph span{width:28px;height:28px;border-radius:50%;background:var(--denim2);color:#fff;display:grid;place-items:center;font-size:14px}
+.crit{margin-top:18px;padding:14px 18px;border-radius:14px;border:2px solid var(--fabe)}
+.crit ul{margin:0 0 8px;padding-left:1.2em}.crit li{margin:3px 0}.crit p{margin:0;font-size:15px}
+.take{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.take li{padding:10px 14px 10px 44px;border-radius:12px;background:var(--card);position:relative}
+.take li::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--acc)}
+.nextp{margin:16px 0 0;font-weight:700}
+.dec{margin:0;padding-left:1.4em;display:grid;gap:8px}.dec li{padding:6px 0}.dec span{display:block}.dec a{color:var(--acct);font-weight:700}
+.how{background:var(--card)}.how h2{margin-bottom:8px}
+.cycle{list-style:none;margin:20px 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;counter-reset:c}
+.cycle li{background:var(--bg);border-radius:14px;padding:14px 16px;border:1px solid var(--line);counter-increment:c}
+.cycle b{display:block;font:700 18px var(--head)}.cycle b::before{content:counter(c) "  ";color:var(--acct)}
+.cycle span{font-size:15px;color:var(--mute)}
+.hh{font-size:22px;margin:0 0 6px}
+.smap{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.smap li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.smap b{grid-column:1}.smap span{grid-column:1;font-size:15px;color:var(--mute)}.smap .chips{grid-column:2;grid-row:1/span 2;align-self:center;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.smap .chips a{min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fab);text-decoration:none;font-weight:700;font-size:14px}
+.uh{font-size:22px;margin:28px 0 4px}.uw{margin:0 0 4px;max-width:44em}
+@media(max-width:900px){.fit{grid-template-columns:minmax(0,1fr)}}
 footer{padding:24px max(16px,3vw);font-size:14px;color:var(--mute);text-align:center}
 /* focus mode */
 .fm{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
@@ -605,6 +633,147 @@ const L=[
  ]}
 ];
 
+/* ---------- course design: units, purpose, scaffolding ---------- */
+const UNITS=[
+ {n:1,title:`Foundations`,ids:['l1','l2'],why:`Set up your kit and learn to start and finish a thread. Every stitch in the course begins and ends here.`},
+ {n:2,title:`Core stitches`,ids:['l3','l4','l5'],why:`Learn the six stitches every repair is made from, on scrap fabric where mistakes cost nothing. Then put them together in one small project.`},
+ {n:3,title:`Repairs`,ids:['l6','l7','l8','l9'],why:`Fix real clothes. Each repair combines stitches you already know with one new idea, from the quickest fix (buttons) to the most involved (holes).`},
+ {n:4,title:`Put it to work`,ids:['l10','l11'],why:`An optional lesson on knits, then repairs on your own clothes, where you choose the method yourself.`}
+];
+const unitOf=id=>UNITS.find(u=>u.ids.includes(id));
+const STITCH_MAP=[
+ [`Knots`,`Start and finish every repair`,['l2','l6','l7','l8','l9']],
+ [`Running stitch`,`Darning, anchoring patches`,['l3','l9','l10']],
+ [`Basting`,`Holding hems and patches in place before sewing`,['l3','l7','l9']],
+ [`Backstitch`,`Seams, jeans hems, anything that takes strain`,['l3','l5','l7','l8']],
+ [`Whip stitch`,`Sewing down patches, binding edges`,['l4','l9']],
+ [`Ladder and slip stitch`,`Invisible closings and hems`,['l4','l5','l7','l8']],
+ [`Blanket stitch`,`Patch edges, fraying edges`,['l4','l9']]
+];
+const X={
+l1:{level:`Getting started`,
+ why:`Most beginner frustration (thread that snaps, a needle that won’t go through, stitches you can’t see) comes from the wrong tool, not poor technique. Ten minutes here prevents that. The fabric words you learn are also the vocabulary every later lesson, and every online tutorial, takes for granted.`,
+ uses:[`Choosing a needle and thread before any repair`,`Following instructions that say “right sides together” or “1 cm seam allowance”`,`Buying supplies without wasting money`],
+ warm:`Pick one garment you’d like to be able to fix, such as something with a loose button, a dropped hem or a small hole. Keep it nearby: it’s the reason you’re doing this course, and you’ll come back to it in the repair lessons.`,
+ guided:[`Put your whole kit in one container`,`Cut four 20 cm (8 in) practice squares from woven cotton`,`Choose a needle and a contrasting thread for practice`],
+ own:[`Find the right side, wrong side and seam allowance inside one of your garments`,`Start a “to mend” pile of the clothes you want to fix by the end of the course`],
+ criteria:[`You can name each tool in your kit and say what it’s for`,`You’ve chosen a needle and thread for practice, and know why`,`You can point to the right side, wrong side and raw edge of a scrap`],
+ take:[`A bigger needle number means a finer needle`,`All-purpose polyester thread for almost everything; go a shade darker if you can’t match`,`The right side shows, the wrong side hides, and the seam allowance is the strip beyond the stitches`],
+ next:`Next you’ll put the needle and thread to work: threading, and the two knots that start and finish every repair.`},
+l2:{level:`Getting started`,
+ why:`A repair is only as strong as its ends: most fixes that come undone fail at a knot, not in the middle. Threading and knotting also take up most of a beginner’s fiddling time, so making them automatic frees your attention for the stitching itself.`,
+ uses:[`Starting and finishing every repair in this course`,`Rethreading when you run out of thread halfway through`,`Deciding on double thread for buttons and single for seams`],
+ warm:`Quick recall from lesson 1: which needle is finer, a size 5 or a size 10? (Size 10.) Pick a size 7–9 needle for this lesson.`,
+ guided:[`Thread a needle five times in a row (threader allowed)`,`Tie five quilter’s knots`,`Push up through a scrap and check that the knot holds`,`Take three stitches and finish with a finishing knot`],
+ own:[`Look at a loose button or hem on one of your clothes: find where the old thread ended and how it failed`],
+ criteria:[`You can thread a needle in under a minute`,`Your starting knot doesn’t pull through woven fabric`,`Your finishing knot sits flat against the fabric with a 5 mm tail`],
+ take:[`Cut 45–60 cm of thread, at an angle`,`Single thread for neat work, double for strength`,`Start with a quilter’s knot; end with a finishing knot on the wrong side`],
+ next:`Next: your first stitches. You’ll use these knots at both ends of every row.`},
+l3:{level:`Building skills`,
+ why:`Every repair in this course is made of a handful of stitches. These three sew in a straight line: running stitch is fast but light, basting is temporary scaffolding, and backstitch is the strongest stitch you can sew by hand. Learning them on scrap first means mistakes cost nothing, and you’ll recognise them straight away when a repair lesson calls for them.`,
+ uses:[`Backstitch: resewing split seams (lesson 8) and jeans hems (lesson 7)`,`Basting: holding a hem or patch in place before the real stitches`,`Running stitch: darning holes (lesson 9) and anchoring patches`],
+ warm:`Thread a needle with single thread and tie a quilter’s knot without looking back at lesson 2. If you get stuck, revisit step 4 there.`,
+ guided:[`Sew a 10 cm (4 in) row of running stitch`,`Baste two squares together, then remove the basting`,`Sew a 10 cm row of backstitch with no gaps`,`Turn it over and check that the underside overlaps`],
+ own:[`Look inside a shop-bought garment, find a machine seam and compare it with your backstitch`],
+ criteria:[`Stitches are about the same length (within 1 mm or so)`,`The line stays on your chalk mark`,`The fabric lies flat, with no puckers`,`The backstitch has no gaps on top`],
+ take:[`Running stitch is quick and light; basting is temporary; backstitch is strong`,`Even tension matters more than tiny stitches`,`Backstitch always goes back into the last hole`],
+ next:`Next: stitches for edges and folds. They let your repairs disappear.`},
+l4:{level:`Building skills`,
+ why:`Straight-line stitches join flat fabric, but most repairs happen at an edge or fold: a hem, the edge of a patch, a seam you can only reach from outside. These four stitches handle those situations, and two of them (ladder and slip stitch) are how you make a repair invisible.`,
+ uses:[`Ladder stitch: closing a split seam from the outside (lesson 8)`,`Slip and blind hem stitch: invisible hems (lesson 7)`,`Whip and blanket stitch: sewing patches down (lesson 9)`],
+ warm:`Sew 5 cm of backstitch on a scrap. Notice how firmly you pull: today’s stitches need the same gentle, even tension.`,
+ guided:[`Whip stitch two squares together along one edge`,`Close a 5 cm (2 in) gap between two pressed folds with ladder stitch`,`Blanket stitch along one raw edge`],
+ own:[`Find a cushion, bag or soft toy with an opening or split you could ladder stitch shut`],
+ criteria:[`Whip stitches slant evenly and the edge doesn’t curl`,`The ladder stitch closes with no thread showing`,`Blanket stitches are an even height, with thread running along the edge`],
+ take:[`Whip and blanket stitch wrap around an edge`,`Ladder and slip stitch hide inside a fold`,`Go straight across, keep the tension gentle, then pull to close`],
+ next:`Next, you’ll combine all six stitches in one small project before trying them on real clothes.`},
+l5:{level:`Building skills`,
+ why:`This is the bridge between practice and real repairs. The pincushion follows the same sequence as most garment repairs: sew a seam with a set allowance, deal with corners, turn the piece right side out and close it invisibly. Doing that once on something low-stakes builds confidence before you work on clothes you care about. The sampler becomes your reference card.`,
+ uses:[`Checking your stitches against the sampler before a real repair`,`Keeping your pins in the pincushion in every lesson after this`],
+ warm:`Without looking back, list the six stitches you know and one job for each. Then check your list against lessons 3 and 4.`,
+ guided:[`Finish the sampler and label each row`,`Finish the pincushion and put your pins in it`],
+ own:[`Choose the first garment from your “to mend” pile for the repair lessons`],
+ criteria:[`The seam allowance stays close to 1 cm all the way round`,`The corners turn out sharp`,`The closed gap is hard to find`,`Every sampler row is even and labelled`],
+ take:[`Pin, sew a set allowance, clip, turn and close: the core repair sequence`,`Slow and even beats fast`],
+ next:`You’re ready for real repairs. Buttons come first: the quickest and most common fix.`},
+l6:{level:`Applying`,
+ why:`Buttons are the most common repair and the quickest win: about 15 minutes to rescue something that would otherwise sit at the back of the wardrobe. They open the repairs unit because they use only what you know (double thread and knots) plus one new idea, the thread shank, which is what keeps a button on.`,
+ uses:[`A shirt or coat button that has come off or hangs loose`,`Moving a button to adjust how a waistband fits`,`Sewing on the spare button that comes with new clothes`],
+ warm:`Thread a needle with double thread (lesson 2). Why double for buttons? Because a button takes strain every time it’s done up.`,
+ guided:[`Sew a 2-hole button on a scrap with a shank`,`Sew a 4-hole button using the cross pattern`,`Sew a shank button`],
+ own:[`Replace a real button on one of your garments`],
+ criteria:[`The button lines up with its buttonhole`,`There’s a firm thread shank, and the garment buttons up easily`,`No knot shows on the right side`,`The button doesn’t wobble when you tug it gently`],
+ take:[`Mark the spot through the buttonhole`,`Use a spacer while sewing, then wrap a shank`,`Double thread, and knot on the inside`],
+ next:`Next: hems. You’ll use the slip and blind stitches from lesson 4 for a repair nobody can see.`},
+l7:{level:`Applying`,
+ why:`Hems take constant wear from shoes and floors, so they come down often, and trousers are rarely the right length when you buy them. This lesson moves from repair (resewing a fallen hem) to alteration (shortening), so it also builds measuring and marking skills you’ll reuse whenever something needs to fit better.`,
+ uses:[`A trouser or skirt hem that’s come down`,`Shortening new jeans or trousers`,`A hem that keeps catching on a heel`],
+ warm:`Practise 5 cm of slip stitch along a folded scrap edge (lesson 4, step 3). You’ll use the same motion here.`,
+ guided:[`Hem one edge of a practice square with a double fold and blind hem stitch`],
+ own:[`Repair a fallen hem on a real garment`,`Optional: shorten a pair of trousers or jeans`],
+ criteria:[`No stitches or dimples show from the outside`,`The hem is even all the way round`,`Both legs are the same length`,`The ends overlap the old stitching and are knotted`],
+ take:[`A double fold hides the raw edge`,`Tiny bites in the garment keep the stitches invisible`,`Measure both legs from the same point, add the allowance, then cut`],
+ next:`Next: split seams. You’ll go back to backstitch and ladder stitch, this time to put a garment back together.`},
+l8:{level:`Applying`,
+ why:`Seams split where the body moves: underarms, crotches, side seams. Usually it’s the thread that has failed, not the fabric, so the fix is to restitch along the original line. The key decision is whether to work from the inside (stronger) or the outside (when you can’t reach inside), which is why you learned both backstitch and ladder stitch.`,
+ uses:[`An underarm seam that has opened up`,`A split crotch seam in jeans or trousers`,`A torn lining, or a bag seam you can’t reach from inside`],
+ warm:`When would you use ladder stitch instead of backstitch? (When you can only reach the seam from the outside.)`,
+ guided:[`Backstitch a seam joining two scraps, then snip 3 cm of it open`,`Repair it from the inside, overlapping 2 cm at each end`],
+ own:[`Fix a real split seam on a garment`],
+ criteria:[`The repair overlaps the good seam by 2 cm at each end`,`Stitches follow the original line, with no bump`,`The seam lies flat after pressing`,`A stretchy seam still stretches`],
+ take:[`Split seam: the thread has broken, the fabric is fine`,`From inside, backstitch along the old line; from outside, ladder stitch`,`Always overlap 2 cm into the good stitching`],
+ next:`Next: when the fabric itself is damaged. Tears and holes need new support, not just stitches.`},
+l9:{level:`Stretching`,
+ why:`This is the most involved repair because the fabric itself has failed: stitches alone would just pull through. You’ll learn to diagnose first and pick a fix by the size of the damage, then add support (a backing or a patch) before stitching. It draws on nearly every stitch in the course.`,
+ uses:[`An L-shaped tear from a nail or a branch`,`A worn-through knee or elbow`,`A small moth hole or a hole from wear`],
+ warm:`Sew 5 cm of whip stitch and 5 cm of blanket stitch along a scrap edge (lesson 4). You’ll use both around patches.`,
+ guided:[`Cut a 2 cm slit in a scrap, back it and stitch it closed`,`Cut a hole in a scrap and sew an outside patch`,`Darn a 1 cm hole in a scrap`],
+ own:[`Repair a real tear or hole from your “to mend” pile`],
+ criteria:[`The fix suits the damage: darn, backing or patch`,`Stitches reach at least 2 cm into sound fabric`,`The repair lies flat, with no puckers`,`A darn is woven, not a knot of thread`],
+ take:[`Diagnose first: small hole, clean tear or worn area`,`Add support before you stitch`,`Go 2 cm into sound fabric`],
+ next:`Next is optional: knits and socks. You can also go straight to the capstone repairs.`},
+l10:{level:`Stretching`,
+ why:`Knits are made of loops rather than woven threads, so they stretch, and they unravel differently. Everything you know still applies, with one change: the repair has to stretch too. It’s optional because many people start by mending woven clothes, but it’s worth doing once the core repairs feel comfortable.`,
+ uses:[`A sock with a thin heel or toe`,`A pulled loop on a sweater`,`A T-shirt or sweater seam coming apart`],
+ warm:`Recall how woven darning works (lesson 9, step 6). Today’s version is looser.`,
+ guided:[`Darn a thin spot on an old sock`],
+ own:[`Pull a snag on a knit through to the inside`],
+ criteria:[`The darn stretches with the sock`,`The snag is on the inside and the front looks smooth`,`The knit seam stretches without the thread snapping`],
+ take:[`Repairs on knits must stretch`,`Never cut a snag`,`Darn thin spots before they become holes`],
+ next:`Next: the capstone, where you fix your own clothes from start to finish.`},
+l11:{level:`Stretching`,
+ why:`So far, each lesson has told you which technique to use. Real repairs don’t: you have to look at the damage and decide. The capstone practises that whole process (diagnose, choose, prepare, sew, press, check) on your own clothes, using everything in the course.`,
+ uses:[`Every garment in your “to mend” pile`,`Spotting small damage early, before it becomes a big repair`],
+ warm:`Take one garment from your pile and decide, before reading on, which lesson’s fix it needs. Check your answer with the guide below.`,
+ decide:[[`A button is missing or loose`,`l6`],[`A hem has come down, or something is too long`,`l7`],[`A seam has opened, but the fabric is fine`,`l8`],[`The fabric has a tear, a hole or a worn patch`,`l9`],[`It’s a sock or a stretchy knit`,`l10`]],
+ criteria:[`You chose the method yourself before starting`,`The repair meets the success checks from its lesson`,`You’d happily wear the garment out of the house`],
+ take:[`Diagnose, choose, prepare, sew, press, check`,`Fix things as soon as you notice them`],
+ next:null}
+};
+L.forEach(l=>Object.assign(l,X[l.id]||{}));
+const lessonLink=id=>{const j=idx(id);return `<a href="#lesson-${j+1}">Lesson ${j+1}: ${L[j].title}</a>`};
+function fitHtml(i){const l=L[i],u=unitOf(l.id),prev=i>0?L[i-1]:null,nx=L[i+1];
+ return `<section class="s"><h2>Why this lesson</h2><p class="lead">${l.why}</p>
+ <div class="fit"><div><h3>You’ll use this when</h3><ul class="goals">${l.uses.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div><h3>Where it fits</h3><p class="unit">Unit ${u.n}: ${u.title}</p><p>${prev?`Builds on ${lessonLink(prev.id)}.`:`The starting point: no experience needed.`} ${nx?`Prepares you for ${lessonLink(nx.id)}.`:`The final lesson.`}</p></div></div></section>
+ <section class="s warm"><h2>Warm-up</h2><p>${l.warm}</p></section>`}
+function decideHtml(l){if(!l.decide)return '';return `<section class="s"><h2>Which repair do I need?</h2><ol class="dec">${l.decide.map(([q,id])=>`<li><span>${q}</span>${lessonLink(id)}</li>`).join('')}</ol></section>`}
+function practiceHtml(l){
+ if(l.capstone)return `<section class="s"><h2>Repair checklist</h2><ul class="checks">${l.practice.map((p,k)=>ck(l.id+':pr:'+k,p)).join('')}</ul>${critHtml(l)}</section>`;
+ return `<section class="s"><h2>Practise</h2>
+ <h3 class="ph"><span>1</span>Guided practice, on scrap fabric</h3><ul class="checks">${l.guided.map((p,k)=>ck(l.id+':g:'+k,p)).join('')}</ul>
+ <h3 class="ph"><span>2</span>On your own</h3><ul class="checks">${l.own.map((p,k)=>ck(l.id+':o:'+k,p)).join('')}</ul>${critHtml(l)}</section>`}
+function critHtml(l){return `<div class="crit"><h3>Check yourself: what good looks like</h3><ul>${l.criteria.map(c=>`<li>${c}</li>`).join('')}</ul><p class="mute">Not there yet? Repeat the guided practice. Most people need two or three tries.</p></div>`}
+function takeHtml(l){return `<section class="s"><h2>Key takeaways</h2><ul class="take">${l.take.map(t=>`<li>${t}</li>`).join('')}</ul>${l.next?`<p class="nextp">${l.next}</p>`:''}</section>`}
+function courseHtml(){return `<section class="band how" id="how"><div class="wrap">
+ <h2>How this course works</h2>
+ <p class="mute" style="max-width:44em">Each lesson builds on the one before. You learn a skill, practise it on scrap fabric where mistakes don’t matter, then use it on real clothes. Every lesson follows the same pattern, so you always know where you are.</p>
+ <ol class="cycle"><li><b>Understand why</b><span>What the skill is for, and when you’ll need it</span></li><li><b>Learn it</b><span>Step by step, with diagrams and a video</span></li><li><b>Practise on scrap</b><span>Guided practice, then check yourself</span></li><li><b>Use it for real</b><span>On a garment from your “to mend” pile</span></li></ol>
+ <h3 class="hh">Stitches first, repairs second</h3>
+ <p class="mute" style="max-width:44em">The stitch lessons can feel abstract, but each stitch has a job. Here’s where you’ll use each one:</p>
+ <ul class="smap">${STITCH_MAP.map(([s,job,ids])=>`<li><b>${s}</b><span>${job}</span><span class="chips">${ids.map(id=>`<a href="#lesson-${idx(id)+1}">${idx(id)+1}</a>`).join('')}</span></li>`).join('')}</ul>
+ </div></section>`}
+
 /* ---------- state ---------- */
 /* ---------- video tutorials (YouTube, open in a new tab); [title, channel, id] or [title, null, search] ---------- */
 const V={"l1": [["A beginner’s complete guide to hand stitches", "Ash L G", "EGfRN0Jue2M"], ["How to thread a needle for hand sewing", "Stitch My Style", "S6u173Ap2mc"], ["Right side vs wrong side of fabric", null, "right side wrong side of fabric seam allowance beginners"]], "l2": [["Thread a needle and tie a knot", "Simmer & Stitch", "tQ4HDQGWf4Y"], ["Quilter’s knot, without dropping the needle", "Helene Knott", "UEmhplSB5Ns"], ["Thread, quilter’s knot and ending the thread (left and right-handed)", "Ariane Zurcher", "VwpDC7w4IE0"], ["How to tie off", "CyberSeams", "AhEUqBSgwjI"]], "l3": [["Running, basting, backstitch and knots", "TheVintageHomeSewist", "oq--PxD3nys"], ["Running stitch and hand basting", "Rokolee DIY", "Y862UI8fPhM"], ["Basting, running and back stitch", "Angela Bacskocky", "yNfEwewK8ZA"]], "l4": [["Whip stitch for beginners", "Veloria Threads", "btbfXKPfzio"], ["Ladder (invisible) stitch, step by step", "Slew Living", "iMTUmKtXnOQ"], ["Slip stitch and blind hem", "Craftsy", "jlHyqT4K-p0"], ["Blanket stitch for beginners", "DIY4YOU", "S9o_TWcJ5Vs"]], "l5": [["Hand-sewn pincushion", "Alamanda Textiles", "TWLTx78qvdo"], ["Stitch guide to keep beside your sampler", "Ash L G", "EGfRN0Jue2M"]], "l6": [["Sew on a button with a thread shank", "Positively Jane", "NPruPx2BuOU"], ["2-hole, 4-hole and shank buttons", "Hello Sewing", "k-t02ewDfAg"], ["Coat button with a backing button", null, "sew coat button with backing button by hand"]], "l7": [["The blind hem stitch", "Sew Anastasia", "NUnRsRvr5gs"], ["Hem trousers by hand with a blind stitch", "Elegant Stitch Style", "5i5cNC1bMXA"], ["Hem jeans without a sewing machine", "Sewing & Repair with Mike", "gtQULNkl7n0"], ["Hem jeans by hand, keeping the original hem", "Aida’s Tailoring", "2weIGTmHmCQ"]], "l8": [["Mend a seam with backstitch", "Repair What You Wear", "lAN5f23w1Ro"], ["Repair seams in clothing", "Rokolee DIY", "mfYadNBXb6Y"], ["Invisible stitch for torn seams", "ArtOfClay", "mlv7K0sDtGI"], ["Repair a torn jeans seam", "Fix & Stitch", "WFQUG8czwkE"]], "l9": [["Quick repair with iron-on interfacing", "Artexic", "dzAtmgqBEOM"], ["Sew a patch over a hole", "Cinderella Sew", "zjk2g24I-Qk"], ["Patch a hole in jeans", "Cinderella Sew", "pAK2nj_R_po"], ["Darning stitch by hand", "Sewing Inspo", "edxA7Rlv3cM"]], "l10": [["How to darn a sock", "Open Studio Patterns", "7pdDY4dLKdo"], ["Using a mushroom darner", "Minerva", "Evq7YHOFuCk"], ["Fix a snag in a sweater", "Little Star CC", "tYvXFEj6EEI"], ["Fix a sweater seam coming apart", "All2share", "DHwOhEP8LVA"]], "l11": [["5 hand stitches to fix and decorate holes", "Jady Kreativ", "i5gVRaaQyGI"], ["5 ways to darn holes (visible mending)", "Jady Kreativ", "zlfnJlokzZQ"], ["How to patch and hand mend your clothes", "The Sustainability Enthusiast", "HMqMy13JoSU"]]};
@@ -666,15 +835,16 @@ function home(){
   <p>Eleven short lessons with step-by-step diagrams. Learn the core stitches on scrap fabric, then fix buttons, hems, seams and holes in your own clothes.</p>
   <div class="meter" aria-label="Course progress"><i style="width:${p}%"></i></div>
   <div>${p}% of the core course complete · ${core.filter(l=>S.done[l.id]).length} of ${core.length} lessons</div>
-  <div class="row"><a class="btn" href="#lesson-${idx(nx.id)+1}">${started?'Continue':'Start'}: ${nx.short==='Capstone'?'Capstone':'Lesson '+(idx(nx.id)+1)}</a><a class="btn ghost" href="#lessons">All lessons</a></div>${installHint()}
+  <div class="row"><a class="btn" href="#lesson-${idx(nx.id)+1}">${started?'Continue':'Start'}: ${nx.short==='Capstone'?'Capstone':'Lesson '+(idx(nx.id)+1)}</a><a class="btn ghost" href="#how">How it works</a><a class="btn ghost" href="#lessons">All lessons</a></div>${installHint()}
  </div>
  <ol class="map" aria-label="Course map">${L.map((l,i)=>{const d=S.done[l.id],u=unlocked(i),c=l===nx;return `<li class="${d?'done':c?'cur':u?'':'lock'} ${l.bonus?'bonus':''}"><a href="#lesson-${i+1}" aria-label="Lesson ${i+1}: ${l.title}${d?' (complete)':u?'':' (locked)'}">${btnSvg('',d)}<span>${i+1}. ${l.short}</span></a></li>`}).join('')}</ol>
  </div></header>
+ ${courseHtml()}
  <main class="band" id="lessons"><div class="wrap"><h2>Lessons</h2>
  <p class="mute">Each lesson unlocks when you finish the one before. You can still open any lesson early.</p>
- <div class="list">${L.map((l,i)=>{const d=S.done[l.id],u=unlocked(i),sd=stepsDone(l);return `<a class="lc ${d?'done':''}" href="#lesson-${i+1}"><div class="n">${d?'✓':i+1}</div><div><h3>${l.title}</h3><p class="mute">${l.blurb.split('. ')[0]}.</p>
+ ${UNITS.map(u=>`<h3 class="uh">Unit ${u.n}: ${u.title}</h3><p class="mute uw">${u.why}</p><div class="list">${u.ids.map(id=>[L[idx(id)],idx(id)]).map(([l,i])=>{const d=S.done[l.id],u=unlocked(i),sd=stepsDone(l);return `<a class="lc ${d?'done':''}" href="#lesson-${i+1}"><div class="n">${d?'✓':i+1}</div><div><h3>${l.title}</h3><p class="mute">${l.blurb.split('. ')[0]}.</p>
   <span class="tag ${d?'ok':''}">${d?'Complete':u?(sd?'In progress':'Ready'):'Locked'}</span><span class="tag">${l.time}</span>${l.bonus?'<span class="tag">Optional</span>':''}
-  <div class="bar"><i style="width:${Math.round(sd/stepCount(l)*100)}%"></i></div></div></a>`}).join('')}</div></div></main>`;
+  <div class="bar"><i style="width:${Math.round(sd/stepCount(l)*100)}%"></i></div></div></a>`}).join('')}</div>`).join('')}</div></main>`;
 }
 
 function ck(key,label){const on=!!S.checks[key];return `<li><label class="ck ${on?'on':''}"><input type="checkbox" data-ck="${key}" ${on?'checked':''}><span>${label}</span></label></li>`}
@@ -684,16 +854,19 @@ function lesson(i){
  const side=`<nav class="side" aria-label="Lessons"><ol>${L.map((x,j)=>`<li><a href="#lesson-${j+1}" class="${j===i?'on':''}"><span class="dot ${S.done[x.id]?'d':unlocked(j)?'':'l'}">${S.done[x.id]?'✓':j+1}</span>${x.title}</a></li>`).join('')}</ol></nav>`;
  return `<div class="top"><a href="#home">← Course</a><span class="t">Lesson ${i+1} of ${L.length} · ${l.title}</span><div class="meter"><i style="width:${pct()}%"></i></div></div>
  <div class="lay">${side}<main>
- <div class="lhead"><div class="k">Lesson ${i+1}${l.bonus?' · optional':''} · ${l.time}</div><h1>${l.title}</h1><p>${l.blurb}</p>
+ <div class="lhead"><div class="k">Unit ${unitOf(l.id).n} · Lesson ${i+1}${l.bonus?' · optional':''} · ${l.level} · ${l.time}</div><h1>${l.title}</h1><p>${l.blurb}</p>
   <div class="row"><button class="btn" data-act="focus" data-i="${firstOpenStep(l)}">${sd?'Resume':'Start'} step by step</button><span class="mute" id="stc">${sd} of ${stepCount(l)} steps ticked${d?' · lesson complete':''}</span></div></div>
- <section class="s"><h2>What you’ll learn</h2><ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
+ ${fitHtml(i)}
+ <section class="s"><h2>By the end, you’ll be able to</h2><ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>
  <section class="s"><h2>You’ll need</h2><ul class="checks">${l.need.map((n,k)=>ck(l.id+':need:'+k,n)).join('')}</ul></section>
- <section class="s"><h2>${l.capstone?'Projects':'Steps'}</h2>${l.steps.map((s,k)=>stepHtml(l,s,k)).join('')}</section>
+ ${decideHtml(l)}
+ <section class="s"><h2>${l.capstone?'Projects':'Learn it, step by step'}</h2>${l.steps.map((s,k)=>stepHtml(l,s,k)).join('')}</section>
  ${vidHtml(l)}
  <section class="s"><h2>Common mistakes</h2><ul class="mist">${l.mistakes.map(([m,f])=>`<li><div><b>Problem</b>${m}</div><div><b>Fix</b>${f}</div></li>`).join('')}</ul></section>
- <section class="s"><h2>${l.capstone?'Repair checklist':'Practice exercise'}</h2><ul class="checks">${l.practice.map((p,k)=>ck(l.id+':pr:'+k,p)).join('')}</ul></section>
+ ${practiceHtml(l)}
  <section class="s"><h2>Knowledge check</h2><p class="mute">${qs} of ${l.quiz.length} correct${Object.keys(qa).length?` · <button class="btn small ghost" data-act="requiz">Try again</button>`:''}</p>
  ${l.quiz.map((q,k)=>{const ans=qa[k];const has=ans!==undefined;return `<div class="q"><p>${k+1}. ${q.q}</p><div class="opts">${q.o.map((o,m)=>`<button class="opt ${has&&m===q.a?'right':''} ${has&&m===ans&&ans!==q.a?'wrong':''}" data-act="ans" data-q="${k}" data-o="${m}" ${has?'aria-disabled="true"':''}>${o}${has&&m===q.a?' ✓':''}</button>`).join('')}</div>${has?`<p class="why"><b>${ans===q.a?'Right.':'Not quite.'}</b> ${q.w}</p>`:''}</div>`}).join('')}</section>
+ ${takeHtml(l)}
  <div class="finish">${d?`<p class="msg"><b>Lesson complete.</b> ${nx?'The next lesson is unlocked.':'You finished the course. Keep your kit handy!'}</p>`:`<p class="msg mute">${qs<l.quiz.length?'Tip: get every quiz question right before marking complete.':'Nice work: ready to mark it complete.'}</p>`}
   <button class="btn ${d?'ghost':''}" data-act="complete">${d?'Mark as not complete':'Mark lesson complete'}</button>
   ${nx?`<a class="btn ghost" href="#lesson-${i+2}">Next: ${nx.title} →</a>`:`<a class="btn ghost" href="#home">Back to course</a>`}</div>
@@ -728,7 +901,7 @@ function route(){const m=location.hash.match(/^#lesson-(\d+)$/);return m&&L[+m[1
 function render(){
  const i=route(),r=location.hash;const y=window.scrollY;
  app.innerHTML=i<0?home():unlocked(i)?lesson(i):gate(i);
- if(r!==lastRoute){if(r==='#lessons'){const el=document.getElementById('lessons');el&&el.scrollIntoView()}else window.scrollTo(0,0);lastRoute=r}else window.scrollTo(0,y);
+ if(r!==lastRoute){if(i<0&&r.length>1&&document.getElementById(r.slice(1))){document.getElementById(r.slice(1)).scrollIntoView()}else window.scrollTo(0,0);lastRoute=r}else window.scrollTo(0,y);
  document.title=i<0?'Hand sewing course':`${L[i].title} · Hand sewing course`;
 }
 window.addEventListener('hashchange',()=>{fm=null;drawFm();render()});
