@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hand sewing course</title>
-<meta name="theme-color" content="#1f4b7a">
+<meta name="theme-color" content="#12494f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sewing">
@@ -16,13 +16,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e141b);--ink:light-dark(#16202b,#e8edf2);--mute:light-dark(#566372,#9aa8b6);
---line:light-dark(#dfe5ec,#26323f);--card:light-dark(#f4f7fa,#151d26);
---denim:light-dark(#1f4b7a,#14304f);--denim2:light-dark(#2d6299,#1d4470);--onden:#f3f7fb;
---acc:light-dark(#d93a3f,#ff6b6e);--accink:#fff;
---fab:light-dark(#dfe8f2,#2a3b50);--fabe:light-dark(#9fb2c7,#5a7290);--fab2:light-dark(#c6d5e6,#344a63);--fabw:light-dark(#eef2f6,#223041);
---fab3:light-dark(#f1c75b,#9b7a24);--fabk:light-dark(#7d95b0,#7d95b0);--wv:light-dark(rgba(31,75,122,.10),rgba(255,255,255,.07));
---thr:light-dark(#d32f35,#ff6b6e);--thrd:light-dark(#8e1d22,#ffb0b2);--old:light-dark(#8592a0,#7d8b99);--bast:light-dark(#c98a00,#f2b636);
+--bg:light-dark(#ffffff,#0b1719);--ink:light-dark(#10282b,#e6f1f0);--mute:light-dark(#4f6f72,#9db8b8);
+--line:light-dark(#dae8e9,#21393c);--card:light-dark(#f2f8f8,#122427);
+--denim:light-dark(#12494f,#0e3539);--denim2:light-dark(#1b5c63,#174a50);--onden:#eef7f6;
+--acc:light-dark(#ffc4a3,#ffb892);--accink:#12494f;--acct:light-dark(#b5492f,#ffb48f);
+--fab:light-dark(#e3eff0,#1f3c40);--fabe:light-dark(#a9c7ca,#4f777c);--fab2:light-dark(#cde2e4,#295055);--fabw:light-dark(#f1f8f8,#183135);
+--fab3:light-dark(#ffc4a3,#b97a5c);--fabk:light-dark(#6f9599,#7fa6aa);--wv:light-dark(rgba(18,73,79,.10),rgba(255,255,255,.07));
+--thr:light-dark(#c4553a,#ff9b7a);--thrd:light-dark(#7e2f1d,#ffc6b0);--old:light-dark(#8592a0,#7d8b99);--bast:light-dark(#c98a00,#f2b636);
 --steel:light-dark(#aab4bf,#b9c3cd);--steeld:light-dark(#6b7783,#7d8995);--wood:light-dark(#d9a86c,#b98a52);
 --knit:light-dark(#e3d4f0,#3d3350);--knv:light-dark(rgba(80,50,120,.35),rgba(255,255,255,.18));
 --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Familjen Grotesk",system-ui,sans-serif}
@@ -33,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);o
 h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acct);outline-offset:2px}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map a{position:relative;z-index:1;display:block;text-decoration:none;color:var(--onden);border-radius:12px;padding:2px}
 .map svg{width:56px;height:56px;display:block;margin:0 auto 6px}
 .map span{display:block;font-size:14px;line-height:1.2}
-.map .b{fill:#f3f7fb}.map .r{fill:none;stroke:rgba(0,0,0,.14);stroke-width:2}.map .h{fill:var(--denim2)}.map .x{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.map .b{fill:#f3f7fb}.map .r{fill:none;stroke:rgba(0,0,0,.14);stroke-width:2}.map .h{fill:var(--denim2)}.map .x{stroke:var(--accink);stroke-width:3;stroke-linecap:round}
 .map .done .b{fill:var(--acc)}.map .lock .b{fill:transparent;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:4 4}.map .lock .h{fill:rgba(255,255,255,.5)}
 .map .cur .b{fill:#fff;stroke:var(--acc);stroke-width:4}
 .map .bonus span::after{content:" (bonus)";opacity:.75}
@@ -65,12 +65,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:20px}
 .lc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:14px;background:var(--card);text-decoration:none;border:1px solid var(--line)}
 .lc .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 20px var(--head);background:var(--fab);color:var(--denim)}
-:root .lc .n{color:light-dark(#1f4b7a,#e8edf2)}
-.lc.done .n{background:var(--acc);color:#fff}
+:root .lc .n{color:light-dark(#12494f,#e6f1f0)}
+.lc.done .n{background:var(--acc);color:var(--accink)}
 .lc h3{font-size:20px;margin-bottom:4px}
 .lc p{margin:0;font-size:15px}
 .tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--fab);margin-top:8px;margin-right:4px}
-.tag.ok{background:var(--acc);color:#fff}
+.tag.ok{background:var(--acc);color:var(--accink)}
 .bar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--denim2)}
 h2{font-size:clamp(26px,3.2vw,36px)}
 /* lesson */
@@ -85,10 +85,10 @@ h2{font-size:clamp(26px,3.2vw,36px)}
 .side a:hover{background:var(--card)}
 .side a.on{background:var(--fab);font-weight:700}
 .dot{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid var(--fabe)}
-.dot.d{background:var(--acc);border-color:var(--acc);color:#fff}
+.dot.d{background:var(--acc);border-color:var(--acct);color:var(--accink)}
 .dot.l{border-style:dashed;opacity:.6}
 .lhead{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.lhead .k{color:var(--acc);font-weight:700}
+.lhead .k{color:var(--acct);font-weight:700}
 .lhead h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 10px}
 .lhead p{margin:0 0 16px;max-width:40em}
 .lhead .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -98,8 +98,8 @@ section.s h2{font-size:26px;margin-bottom:14px}
 .checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--card);cursor:pointer;min-height:44px}
 .ck input{appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--fabe);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
-.ck input:checked{background:var(--acc);border-color:var(--acc)}
-.ck input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.ck input:checked{background:var(--acc);border-color:var(--acct)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid var(--accink);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
 .ck.on span{color:var(--mute);text-decoration:line-through}
 .step{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,2.5vw,32px);align-items:start;padding:18px 0;border-top:1px dashed var(--line)}
 .step:first-of-type{border-top:0}
@@ -108,18 +108,18 @@ section.s h2{font-size:26px;margin-bottom:14px}
 .step h3{font-size:21px;margin:2px 0 8px;display:flex;gap:10px;align-items:baseline}
 .step h3 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--denim2);color:#fff;display:grid;place-items:center;font-size:15px;transform:translateY(-3px)}
 .step p{margin:0 0 10px}
-.step.done h3 b{background:var(--acc)}
+.step.done h3 b{background:var(--acc);color:var(--accink)}
 .tip{font-size:15px;background:var(--card);border-radius:10px;padding:8px 12px;margin:0 0 12px}
 .mist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .mist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;padding:12px 14px;border-radius:12px;background:var(--card)}
-.mist b{display:block;color:var(--acc);font-size:14px}
+.mist b{display:block;color:var(--acct);font-size:14px}
 .q{padding:14px 0}
 .q p{font-weight:700;margin:0 0 10px}
 .opts{display:grid;gap:8px}
 .opt{text-align:left;min-height:46px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
 .opt:hover{border-color:var(--fabe)}
 .opt.right{border-color:var(--denim2);background:var(--fab)}
-.opt.wrong{border-color:var(--acc)}
+.opt.wrong{border-color:var(--acct)}
 .why{font-size:15px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card)}
 .finish{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:26px 0}
 .finish .msg{flex-basis:100%;margin:0}
@@ -138,10 +138,10 @@ section.s h2{font-size:26px;margin-bottom:14px}
 .vplay{position:relative;padding:0;background:#0e141b;cursor:pointer}
 .vplay img{width:100%;height:100%;object-fit:cover;display:block}
 .vplay .pb{position:absolute;inset:0;margin:auto;width:64px;height:46px;border-radius:14px;background:var(--acc);display:grid;place-items:center}
-.vplay .pb svg{width:26px;height:26px;fill:#fff}
+.vplay .pb svg{width:26px;height:26px;fill:var(--accink)}
 .vplay:hover .pb{filter:brightness(1.1)}
 .vm{padding:10px 14px 12px}.vids .vm a{display:inline;min-height:0;padding:0;background:none;border:0;border-radius:0;font-weight:400;text-decoration:underline;color:inherit}.vm b{display:block}.vm small{color:var(--mute);font-size:14px}
-.vids svg{flex:none;width:30px;height:30px}.vids rect{fill:var(--acc)}.vids path{fill:#fff}
+.vids svg{flex:none;width:30px;height:30px}.vids rect{fill:var(--acc)}.vids path{fill:var(--accink)}
 footer{padding:24px max(16px,3vw);font-size:14px;color:var(--mute);text-align:center}
 /* focus mode */
 .fm{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
@@ -184,8 +184,8 @@ svg .chalk{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4}
 svg .blade{fill:none;stroke:var(--steeld);stroke-width:4.5;stroke-linecap:round}
 svg .wire{fill:none;stroke:var(--steeld);stroke-width:1.3}
 svg .steelF{fill:var(--steel);stroke:var(--steeld)}
-svg .accF{fill:var(--acc)}
-svg .accS{fill:none;stroke:var(--acc);stroke-width:4}
+svg .accF{fill:var(--thr)}
+svg .accS{fill:none;stroke:var(--thr);stroke-width:4}
 svg .wood{fill:var(--wood);stroke:var(--steeld);stroke-width:.6}
 svg .spool{fill:var(--thr)}
 svg .wind{stroke:var(--thrd);stroke-width:1;opacity:.6}
@@ -194,7 +194,7 @@ svg .btnF{fill:var(--fab3);stroke:var(--steeld);stroke-width:1}
 svg .pick{fill:var(--wood);stroke:var(--steeld)}
 svg .knot{fill:var(--thr)}
 svg .good{fill:none;stroke:var(--denim2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-svg .bad{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg .bad{fill:none;stroke:var(--acct);stroke-width:3;stroke-linecap:round}
 svg .yarn{fill:none;stroke:light-dark(#6a3fa0,#c7a6f0);stroke-width:3;stroke-linecap:round}
 svg .yarnS{fill:none;stroke:light-dark(#6a3fa0,#c7a6f0);stroke-width:1.8}
 svg .cut{fill:var(--card)}
@@ -353,7 +353,7 @@ blindhem:()=>SV(
  'Blind hem stitch from the inside: alternate tiny bites in the garment with small bites in the hem edge',178),
 jeans:()=>SV(
  `<path class="fab" d="M50 8H168L178 182H40Z"/><path fill="url(#wv)" d="M50 8H168L178 182H40Z"/><path class="fab2" d="M41 168H177L178 182H40Z"/>`+Lm(42,173,176,173,'bs')+
- Lm(44,108,174,108,'chalk')+Lm(43,134,175,134,'chalk').replace('chalk"','chalk" style="stroke:var(--acc)"')+
+ Lm(44,108,174,108,'chalk')+Lm(43,134,175,134,'chalk').replace('chalk"','chalk" style="stroke:var(--acct)"')+
  T(190,40,'try on, pin, then')+T(190,56,'measure both legs')+T(190,72,'from the same point')+T(190,112,'new length')+T(190,130,'+ 3 cm hem')+T(190,146,'allowance: cut')+T(190,170,'old hem, cut off'),
  'Shortening jeans: mark the new length in chalk, add a 3 cm hem allowance below it, and cut off the rest',190),
 seam:()=>SV(
@@ -635,7 +635,7 @@ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='
 function installHint(){
  let hide=false;try{hide=localStorage.getItem('sewcourse.hideinstall')==='1'}catch(e){}
  if(standalone()||hide)return '';
- if(deferredPrompt)return `<div class="inst"><span>Keep the course on your home screen, and use it offline.</span><button class="btn small" data-act="install" style="text-decoration:none;background:#fff;color:#1f4b7a">Install app</button><button data-act="hideinstall">Not now</button></div>`;
+ if(deferredPrompt)return `<div class="inst"><span>Keep the course on your home screen, and use it offline.</span><button class="btn small" data-act="install" style="text-decoration:none;background:#fff;color:#12494f">Install app</button><button data-act="hideinstall">Not now</button></div>`;
  if(ios)return `<div class="inst"><span>Tip: tap <b>Share</b>, then <b>Add to Home Screen</b> to keep this course as an app. It works offline too.</span><button data-act="hideinstall">Got it</button></div>`;
  return '';
 }
